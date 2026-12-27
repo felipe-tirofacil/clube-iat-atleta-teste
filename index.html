@@ -2,317 +2,283 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#07182d">
-<title>Cadastro pelo participante • Clube IAT — TESTE</title>
-<meta name="description" content="Versão teste atualizada: o participante se cadastra pelo link do clube e recebe o aplicativo pessoal.">
+<title>Aplicativo do Atleta • Clube IAT — TESTE COMPLETO</title>
+<meta name="description" content="Teste do aplicativo do atleta: cadastro, documentos, armas, competições, Secretaria, ranking e histórico.">
 <style>
-:root{
-  --navy:#07182d;--navy2:#0b2747;--navy3:#12365f;--gold:#d9a441;--gold2:#f2c96d;
-  --bg:#eef2f6;--card:#fff;--ink:#142235;--muted:#68788a;--line:#dfe7ef;--red:#c62828;
-  --green:#147a4b;--shadow:0 18px 45px rgba(7,24,45,.14);--radius:22px
-}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(circle at 15% 0,#244d77 0,transparent 34%),linear-gradient(145deg,#061426,#0b2747 48%,#dfe7ef 48.1%);color:var(--ink);min-height:100vh}
-button,input,select{font:inherit}button{cursor:pointer}.shell{width:min(1120px,100%);margin:auto;padding:22px 18px 110px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:16px;color:#fff;padding:8px 2px 22px}
-.brand{display:flex;align-items:center;gap:14px}.mark{width:58px;height:58px;border:2px solid var(--gold);border-radius:18px;display:grid;place-items:center;background:rgba(255,255,255,.06);font-size:29px;box-shadow:inset 0 0 0 5px rgba(217,164,65,.08)}
-.brand h1{font-size:clamp(22px,4vw,36px);line-height:1;margin:0;letter-spacing:-.04em}.brand p{margin:5px 0 0;color:#c8d7e8;font-size:14px}
-.test-badge{background:var(--gold);color:#231603;font-weight:900;letter-spacing:.14em;border-radius:999px;padding:10px 15px;box-shadow:0 8px 24px rgba(217,164,65,.28);white-space:nowrap}
-.notice{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#eaf2fb;border-radius:16px;padding:13px 16px;margin-bottom:18px;line-height:1.45}
-.layout{display:grid;grid-template-columns:390px 1fr;gap:22px;align-items:start}
-.panel{background:rgba(255,255,255,.97);border:1px solid rgba(255,255,255,.7);border-radius:28px;box-shadow:var(--shadow);padding:24px}
-.panel h2{font-size:27px;letter-spacing:-.035em;margin:0 0 8px}.panel .sub{color:var(--muted);line-height:1.5;margin:0 0 20px}
-label{display:block;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#40536a;margin:16px 0 7px}
-input,select{width:100%;border:1.5px solid var(--line);background:#f8fafc;border-radius:15px;padding:15px 16px;outline:none;color:var(--ink)}input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(217,164,65,.16);background:#fff}
-.primary,.secondary,.ghost{border:0;border-radius:16px;padding:16px 18px;font-weight:900;transition:.18s transform,.18s filter}.primary{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#241703;width:100%;margin-top:20px;box-shadow:0 12px 26px rgba(217,164,65,.28)}.primary:hover,.secondary:hover{transform:translateY(-1px);filter:brightness(1.03)}
-.secondary{background:var(--navy);color:#fff}.ghost{background:#edf2f7;color:var(--navy)}
-.generated{display:none;margin-top:20px;border-top:1px dashed #cbd6e2;padding-top:20px}.generated.show{display:block}
-.linkbox{background:#07182d;color:#fff;border-radius:17px;padding:15px;word-break:break-all;line-height:1.45}.linkbox small{display:block;color:var(--gold2);font-weight:900;letter-spacing:.1em;margin-bottom:5px}
-.qrwrap{display:flex;gap:16px;align-items:center;margin-top:16px}.qr{width:132px;height:132px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:9px;display:grid;place-items:center;flex:0 0 auto}.qr img,.qr canvas{width:100%!important;height:100%!important;display:block}.qrtext{color:var(--muted);line-height:1.5;font-size:14px}.qrtext strong{color:var(--ink)}
-.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
-.phone-wrap{position:sticky;top:18px}.phone{background:#f4f7fa;border:10px solid #111827;border-radius:42px;box-shadow:0 30px 70px rgba(0,0,0,.28);overflow-y:auto;overflow-x:hidden;height:min(820px,calc(100vh - 30px));min-height:680px;position:relative;scrollbar-width:none}.phone::-webkit-scrollbar{display:none}
-.apphead{background:linear-gradient(145deg,var(--navy),var(--navy3));color:#fff;padding:24px 22px 22px;position:relative;overflow:hidden}.apphead:after{content:"";position:absolute;width:220px;height:220px;border:34px solid rgba(217,164,65,.14);border-radius:50%;right:-105px;top:-115px}
-.apphead .hello{color:#c9d9ea;font-size:14px;position:relative;z-index:1}.apphead h2{margin:4px 0 5px;font-size:30px;letter-spacing:-.04em;position:relative;z-index:1}.apphead p{margin:0;color:#dbe7f3;position:relative;z-index:1}
-.mini-test{display:inline-block;background:rgba(242,201,109,.16);border:1px solid rgba(242,201,109,.55);color:var(--gold2);font-size:11px;font-weight:900;letter-spacing:.13em;padding:5px 8px;border-radius:999px;margin-bottom:12px;position:relative;z-index:1}
-.screen{display:none;padding:20px 18px 24px;animation:fade .22s ease}.screen.active{display:block}@keyframes fade{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:none}}
-.section-title{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:4px 2px 13px}.section-title h3{font-size:21px;letter-spacing:-.03em;margin:0}.section-title span{color:var(--muted);font-size:13px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 8px 24px rgba(20,34,53,.06);margin-bottom:14px}
-.event{background:linear-gradient(135deg,#fff,#fff8e9);border-color:#ecd29a}.event .date{color:#9a6a12;font-weight:900;font-size:13px;letter-spacing:.06em;text-transform:uppercase}.event h4,.card h4{font-size:20px;margin:6px 0 7px;letter-spacing:-.025em}.muted{color:var(--muted);line-height:1.5}.event .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.pill{background:#eef3f8;border-radius:999px;padding:7px 10px;font-size:13px;font-weight:750;color:#344a61}.pill.gold{background:#fff0c9;color:#76500c}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:#fff;border:1px solid var(--line);border-radius:18px;padding:15px 10px;text-align:center}.stat b{display:block;font-size:25px;color:var(--navy)}.stat span{font-size:12px;color:var(--muted);font-weight:700}
-.result-row{width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;display:flex;gap:14px;align-items:center;margin-bottom:11px;box-shadow:0 6px 18px rgba(20,34,53,.05)}.result-row:hover{border-color:#e4bd68}.pos{width:48px;height:48px;border-radius:16px;background:var(--navy);color:var(--gold2);display:grid;place-items:center;font-weight:950;font-size:18px;flex:0 0 auto}.result-main{flex:1;min-width:0}.result-main strong{display:block;font-size:16px}.result-main span{display:block;color:var(--muted);font-size:13px;margin-top:3px;line-height:1.4}.score{text-align:right}.score b{display:block;font-size:20px}.score span{font-size:12px;color:var(--muted)}
-.detail-hero{background:linear-gradient(145deg,var(--navy),var(--navy3));color:#fff;border-radius:24px;padding:22px;margin-bottom:14px}.detail-hero small{color:var(--gold2);font-weight:900;letter-spacing:.1em}.detail-hero h3{font-size:28px;margin:7px 0}.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.metric{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px}.metric span{display:block;color:var(--muted);font-size:13px;font-weight:750}.metric b{display:block;font-size:25px;margin-top:5px}.metric.final{background:#fff6dc;border-color:#e8c877}.back{background:none;border:0;color:var(--navy);font-weight:900;padding:0 0 14px}
-.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;background:#e6edf4;padding:6px;border-radius:17px;margin-bottom:15px}.tab{border:0;background:transparent;border-radius:12px;padding:12px 5px;font-weight:900;color:#52667c;font-size:13px}.tab.active{background:var(--navy);color:#fff;box-shadow:0 6px 16px rgba(7,24,45,.2)}
-.rank-card{padding:8px 14px}.rank-line{display:grid;grid-template-columns:38px 1fr auto;gap:11px;align-items:center;padding:14px 2px;border-bottom:1px solid var(--line)}.rank-line:last-child{border-bottom:0}.rank-num{width:34px;height:34px;border-radius:11px;background:#edf2f7;display:grid;place-items:center;font-weight:950}.rank-line.me{background:#fff7df;margin:0 -8px;padding-left:10px;padding-right:10px;border-radius:14px}.rank-line.me .rank-num{background:var(--gold)}.rank-name{font-weight:850}.rank-sub{font-size:12px;color:var(--muted);margin-top:2px}.rank-score{text-align:right;font-weight:950}.rank-score span{display:block;font-size:12px;color:var(--muted);font-weight:700}
-.org{border-color:#efb5b5;background:#fff8f8}.org h4{color:var(--red)}.org .rank-name{color:var(--red)}.org-tag{display:inline-block;background:#fde8e8;color:var(--red);border-radius:999px;padding:3px 7px;font-size:11px;font-weight:900;margin-left:5px}
-.profile{text-align:center}.avatar{width:92px;height:92px;margin:4px auto 14px;border-radius:30px;background:linear-gradient(145deg,var(--navy),var(--navy3));color:var(--gold2);display:grid;place-items:center;font-size:34px;font-weight:950;border:3px solid var(--gold)}.profile h3{font-size:26px;margin:0}.profile p{color:var(--muted)}
-.bottomnav{position:sticky;left:14px;right:14px;bottom:14px;margin:0 14px 14px;background:rgba(7,24,45,.97);border-radius:24px;padding:9px;display:grid;grid-template-columns:repeat(4,1fr);box-shadow:0 18px 38px rgba(7,24,45,.3);z-index:5}.navbtn{border:0;background:transparent;color:#b9cadd;border-radius:17px;padding:10px 3px;font-size:12px;font-weight:850}.navbtn span{display:block;font-size:20px;margin-bottom:2px}.navbtn.active{background:rgba(217,164,65,.18);color:var(--gold2)}
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:#111827;color:#fff;border-radius:999px;padding:13px 18px;font-weight:800;box-shadow:var(--shadow);opacity:0;transition:.25s;z-index:20;max-width:calc(100% - 32px);text-align:center}.toast.show{transform:translate(-50%,0);opacity:1}
-.step{display:flex;gap:13px;margin:0 0 18px}.stepnum{width:38px;height:38px;border-radius:13px;background:var(--navy);color:var(--gold2);display:grid;place-items:center;font-weight:950;flex:0 0 auto}.step h3{margin:2px 0 5px;font-size:20px;letter-spacing:-.025em}.step p{margin:0;color:var(--muted);line-height:1.5}.divider{height:1px;background:var(--line);margin:24px 0}.clubqr{width:118px;height:118px}.success{background:#eaf7f0;border:1px solid #a9d8bd;color:#0d5b36;border-radius:16px;padding:14px 16px;line-height:1.45;margin-top:18px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.formgrid .full{grid-column:1/-1}.orgdemo{margin-top:22px}.orgdemo .searchresult{background:#fff7df;border:1px solid #e8c877;border-radius:15px;padding:13px 15px;margin-top:12px;line-height:1.45}.orgdemo .searchresult strong{display:block}.flow{margin-top:22px}.flow ol{margin:0;padding-left:22px;color:#40536a;line-height:1.65}.flow li{margin:7px 0}
-@media(max-width:560px){.formgrid{grid-template-columns:1fr}.formgrid .full{grid-column:auto}.qrwrap{flex-direction:column}.qr{width:150px;height:150px}}
-.new-flow{display:flex;align-items:center;gap:10px;background:#fff3cf;border:1px solid #e8c877;color:#5f4105;border-radius:16px;padding:12px 14px;margin-bottom:14px;font-weight:900;line-height:1.35}.new-flow span{background:var(--gold);border-radius:999px;padding:5px 9px;font-size:11px;letter-spacing:.1em;white-space:nowrap}
-@media(max-width:860px){body{background:linear-gradient(180deg,#07182d 0,#0b2747 330px,#eef2f6 331px)}.shell{padding:12px 12px 36px}.layout{grid-template-columns:1fr}.phone-wrap{position:static}.phone{border-width:6px;border-radius:34px;min-height:720px}.panel{padding:18px}.top{align-items:center;padding:2px 2px 12px}.brand{gap:10px}.mark{width:46px;height:46px;border-radius:14px;font-size:23px}.brand h1{font-size:20px;line-height:1.08}.brand p{font-size:11px}.test-badge{padding:7px 9px;font-size:10px}.notice{display:none}.new-flow{padding:9px 11px;margin-bottom:10px;font-size:14px}.step{gap:9px;margin-bottom:10px}.stepnum{width:32px;height:32px}.step h3{font-size:18px}.step p{font-size:14px}.linkbox{padding:10px 12px;font-size:14px}.qrwrap{flex-direction:row;align-items:center;gap:11px;margin-top:10px}.qr{width:76px;height:76px;padding:5px}.clubqr{width:76px;height:76px}.qrtext{font-size:12px;line-height:1.35}.actions{grid-template-columns:1fr 1fr;margin-top:10px}.secondary,.ghost{padding:11px 8px;font-size:14px}.divider{margin:14px 0}label{margin-top:11px}input,select{padding:12px 14px}.stats{gap:7px}.stat b{font-size:21px}}
-@media(min-width:861px){.phone{max-width:620px;margin-left:auto}}
+:root{--navy:#07182d;--navy2:#0d2b4c;--navy3:#16436f;--gold:#d9a441;--gold2:#f4cf78;--bg:#edf2f7;--card:#fff;--ink:#142235;--muted:#68788a;--line:#dfe7ef;--red:#c62828;--green:#137a4a;--amber:#a66a00;--shadow:0 18px 45px rgba(7,24,45,.16);--r:22px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(circle at 10% 0,#27537e 0,transparent 34%),linear-gradient(150deg,#061426,#0b2747 45%,#dfe7ef 45.1%);color:var(--ink);min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer}.shell{width:min(1180px,100%);margin:auto;padding:20px 16px 60px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:14px;color:#fff;padding:4px 2px 18px}.brand{display:flex;gap:13px;align-items:center}.mark{width:58px;height:58px;border:2px solid var(--gold);border-radius:18px;display:grid;place-items:center;font-size:29px;background:rgba(255,255,255,.06)}.brand h1{margin:0;font-size:clamp(23px,4vw,38px);letter-spacing:-.04em;line-height:1}.brand p{margin:5px 0 0;color:#c8d7e8}.badge{background:var(--gold);color:#231603;font-weight:950;letter-spacing:.12em;border-radius:999px;padding:10px 14px;white-space:nowrap}
+.flowbar{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:rgba(255,255,255,.96);border-radius:20px;padding:8px;box-shadow:var(--shadow);margin-bottom:18px}.flowbtn{border:0;background:#edf2f7;color:#40536a;border-radius:14px;padding:13px 7px;font-weight:900;font-size:13px}.flowbtn b{display:block;font-size:18px;margin-bottom:2px}.flowbtn.active{background:var(--navy);color:var(--gold2)}
+.layout{display:grid;grid-template-columns:1fr 430px;gap:22px;align-items:start}.explain{background:rgba(255,255,255,.97);border-radius:28px;box-shadow:var(--shadow);padding:26px}.explain h2{font-size:31px;letter-spacing:-.04em;margin:0 0 10px}.explain p{color:var(--muted);line-height:1.6}.steps{display:grid;gap:13px;margin-top:22px}.step{display:flex;gap:13px;background:#f7f9fc;border:1px solid var(--line);border-radius:18px;padding:16px}.num{width:38px;height:38px;flex:0 0 auto;border-radius:13px;background:var(--navy);color:var(--gold2);display:grid;place-items:center;font-weight:950}.step h3{margin:1px 0 4px}.step p{margin:0;font-size:14px}.callout{background:#fff6dc;border:1px solid #e8c877;border-radius:18px;padding:16px;line-height:1.55;margin-top:18px}.callout strong{color:#76500c}
+.phonewrap{position:sticky;top:16px}.phone{background:#f4f7fa;border:10px solid #111827;border-radius:42px;box-shadow:0 30px 70px rgba(0,0,0,.3);height:min(850px,calc(100vh - 28px));min-height:700px;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;position:relative}.phone::-webkit-scrollbar{display:none}
+.apphead{background:linear-gradient(145deg,var(--navy),var(--navy3));color:#fff;padding:23px 21px 20px;position:relative;overflow:hidden}.apphead:after{content:"";position:absolute;width:220px;height:220px;border:34px solid rgba(217,164,65,.14);border-radius:50%;right:-110px;top:-120px}.mini{display:inline-block;background:rgba(244,207,120,.16);border:1px solid rgba(244,207,120,.55);color:var(--gold2);font-size:11px;font-weight:950;letter-spacing:.12em;padding:5px 8px;border-radius:999px;position:relative;z-index:1}.apphead h2{font-size:30px;letter-spacing:-.04em;margin:12px 0 4px;position:relative;z-index:1}.apphead p{margin:0;color:#dbe7f3;position:relative;z-index:1;line-height:1.45}
+.screen{display:none;padding:19px 17px 24px;animation:fade .2s ease}.screen.active{display:block}@keyframes fade{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:none}}
+.section{display:flex;justify-content:space-between;align-items:end;gap:10px;margin:5px 2px 13px}.section h3{font-size:22px;letter-spacing:-.03em;margin:0}.section span{color:var(--muted);font-size:13px;text-align:right}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:0 8px 24px rgba(20,34,53,.06);margin-bottom:14px}.card h4{font-size:20px;margin:5px 0 7px;letter-spacing:-.025em}.muted{color:var(--muted);line-height:1.55}.small{font-size:13px}.event{background:linear-gradient(135deg,#fff,#fff8e9);border-color:#ecd29a}.date{color:#9a6a12;font-weight:950;font-size:13px;letter-spacing:.05em;text-transform:uppercase}
+label{display:block;font-size:12px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;color:#40536a;margin:15px 0 7px}input,select{width:100%;border:1.5px solid var(--line);background:#f8fafc;border-radius:15px;padding:14px 15px;outline:none;color:var(--ink)}input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(217,164,65,.16);background:#fff}
+.primary,.secondary,.ghost,.danger{border:0;border-radius:16px;padding:15px 16px;font-weight:950;width:100%;margin-top:16px}.primary{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#241703;box-shadow:0 12px 26px rgba(217,164,65,.28)}.secondary{background:var(--navy);color:#fff}.ghost{background:#edf2f7;color:var(--navy)}.danger{background:#fde8e8;color:var(--red)}.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.actions button{margin-top:12px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}.pill{background:#eef3f8;border-radius:999px;padding:7px 10px;font-size:13px;font-weight:800;color:#344a61}.pill.gold{background:#fff0c9;color:#76500c}.pill.green{background:#e5f5ec;color:var(--green)}.pill.amber{background:#fff0d6;color:var(--amber)}.pill.red{background:#fde8e8;color:var(--red)}
+.alert{display:flex;gap:12px;border-radius:18px;padding:15px;margin-bottom:12px;line-height:1.45;border:1px solid}.alert.amber{background:#fff8e8;border-color:#e8c877;color:#5f4105}.alert.red{background:#fff5f5;border-color:#efb5b5;color:#7c1d1d}.alert.green{background:#eef9f3;border-color:#a9d8bd;color:#0d5b36}.alert b{display:block}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 8px;text-align:center}.stat b{display:block;font-size:24px;color:var(--navy)}.stat span{font-size:12px;color:var(--muted);font-weight:750}
+.dochead{display:flex;justify-content:space-between;gap:12px;align-items:start}.docicon{width:48px;height:48px;border-radius:16px;background:var(--navy);color:var(--gold2);display:grid;place-items:center;font-size:23px;flex:0 0 auto}.docmain{flex:1}.status{font-size:12px;font-weight:950;border-radius:999px;padding:6px 9px;white-space:nowrap}.status.ok{background:#e5f5ec;color:var(--green)}.status.warn{background:#fff0d6;color:var(--amber)}.status.bad{background:#fde8e8;color:var(--red)}
+.upload{display:block;margin:13px 0 0;background:#f4f7fa;border:1.5px dashed #b9cadd;border-radius:15px;padding:13px;text-align:center;font-weight:900;color:var(--navy);text-transform:none;letter-spacing:0;font-size:14px;cursor:pointer}.upload input{display:none}.filename{font-size:13px;color:var(--green);font-weight:800;margin-top:8px;word-break:break-word}
+.weapon{border-top:1px solid var(--line);padding-top:16px;margin-top:16px}.weapon:first-of-type{border-top:0;padding-top:0;margin-top:0}.docmini{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.miniDoc{background:#f7f9fc;border:1px solid var(--line);border-radius:16px;padding:13px}.miniDoc b{display:block;margin-bottom:4px}.miniDoc span{font-size:13px;color:var(--muted);line-height:1.4}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.choice button{border:2px solid var(--line);background:#fff;border-radius:17px;padding:15px 10px;font-weight:950;color:#40536a}.choice button.active{border-color:var(--gold);background:#fff7df;color:var(--navy)}.hidden{display:none!important}
+.qrbox{text-align:center}.qr{width:168px;height:168px;margin:12px auto;background:#fff;border:1px solid var(--line);border-radius:20px;padding:10px}.qr img,.qr canvas{width:100%!important;height:100%!important;display:block}
+.tabs{display:flex;gap:6px;overflow-x:auto;background:#e6edf4;padding:6px;border-radius:17px;margin-bottom:14px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tab{border:0;background:transparent;border-radius:12px;padding:11px 12px;font-weight:950;color:#52667c;font-size:13px;white-space:nowrap;flex:1}.tab.active{background:var(--navy);color:#fff}
+.rankcard{padding:8px 14px}.rankline{display:grid;grid-template-columns:38px 1fr auto;gap:11px;align-items:center;padding:14px 2px;border-bottom:1px solid var(--line)}.rankline:last-child{border-bottom:0}.ranknum{width:34px;height:34px;border-radius:11px;background:#edf2f7;display:grid;place-items:center;font-weight:950}.rankline.me{background:#fff7df;margin:0 -8px;padding-left:10px;padding-right:10px;border-radius:14px}.rankline.me .ranknum{background:var(--gold)}.rankname{font-weight:900}.ranksub{font-size:12px;color:var(--muted);margin-top:2px}.rankscore{text-align:right;font-weight:950}.rankscore span{display:block;font-size:12px;color:var(--muted);font-weight:750}.org{border-color:#efb5b5;background:#fff8f8}.org h4,.org .rankname{color:var(--red)}.orgtag{display:inline-block;background:#fde8e8;color:var(--red);border-radius:999px;padding:3px 7px;font-size:11px;font-weight:950;margin-left:5px}
+.historyrow{width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;display:flex;gap:13px;align-items:center;margin-bottom:11px}.pos{width:48px;height:48px;border-radius:16px;background:var(--navy);color:var(--gold2);display:grid;place-items:center;font-weight:950;flex:0 0 auto}.historymain{flex:1}.historymain strong{display:block}.historymain span{display:block;color:var(--muted);font-size:13px;margin-top:3px;line-height:1.4}.score{text-align:right}.score b{display:block;font-size:20px}.score span{font-size:12px;color:var(--muted)}
+.bottomnav{position:sticky;bottom:12px;margin:0 12px 12px;background:rgba(7,24,45,.98);border-radius:24px;padding:8px;display:grid;grid-template-columns:repeat(5,1fr);box-shadow:0 18px 38px rgba(7,24,45,.3);z-index:5}.navbtn{border:0;background:transparent;color:#b9cadd;border-radius:16px;padding:9px 2px;font-size:11px;font-weight:900}.navbtn span{display:block;font-size:19px;margin-bottom:2px}.navbtn.active{background:rgba(217,164,65,.18);color:var(--gold2)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:#111827;color:#fff;border-radius:999px;padding:13px 18px;font-weight:850;box-shadow:var(--shadow);opacity:0;transition:.25s;z-index:30;max-width:calc(100% - 32px);text-align:center}.toast.show{transform:translate(-50%,0);opacity:1}
+.success{background:#eaf7f0;border:1px solid #a9d8bd;color:#0d5b36;border-radius:16px;padding:14px;line-height:1.5;margin-top:14px}.linkbox{background:var(--navy);color:#fff;border-radius:16px;padding:14px;word-break:break-all;line-height:1.45;margin-top:13px}.linkbox small{display:block;color:var(--gold2);font-weight:950;letter-spacing:.09em;margin-bottom:4px}
+@media(max-width:900px){body{background:linear-gradient(180deg,#07182d 0,#0b2747 300px,#eef2f6 301px)}.shell{padding:12px 10px 34px}.layout{grid-template-columns:1fr}.explain{display:none}.phonewrap{position:static}.phone{border-width:6px;border-radius:34px;min-height:740px;height:calc(100vh - 150px)}.top{padding-bottom:12px}.mark{width:46px;height:46px;border-radius:14px;font-size:23px}.brand h1{font-size:21px}.brand p{font-size:12px}.badge{font-size:10px;padding:8px 9px}.flowbar{gap:5px;padding:6px;margin-bottom:12px}.flowbtn{font-size:11px;padding:10px 3px}.flowbtn b{font-size:16px}.docmini{grid-template-columns:1fr}.choice{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
 <main class="shell">
-  <header class="top">
-    <div class="brand"><div class="mark">🎯</div><div><h1>Cadastro pelo participante</h1><p>Clube de Tiro IAT • aplicativo do atleta</p></div></div>
-    <div class="test-badge">NOVO TESTE</div>
-  </header>
-  <div class="new-flow"><span>ATUALIZADO</span> O clube envia o link e cada participante faz o próprio cadastro.</div>
-  <div class="notice"><strong>Demonstração:</strong> dados fictícios, sem alterar a Secretaria real.</div>
+<header class="top"><div class="brand"><div class="mark">🎯</div><div><h1>Aplicativo do Atleta</h1><p>Clube de Tiro IAT • documentos e competições</p></div></div><div class="badge">TESTE COMPLETO</div></header>
+<nav class="flowbar" aria-label="Fluxo da demonstração">
+<button class="flowbtn active" data-screen="signup"><b>1</b>Cadastro</button>
+<button class="flowbtn" data-screen="docs"><b>2</b>Documentos</button>
+<button class="flowbtn" data-screen="competitions"><b>3</b>Competições</button>
+<button class="flowbtn" data-screen="secretaria"><b>4</b>Secretaria</button>
+</nav>
+<div class="layout">
+<section class="explain">
+<h2>Um aplicativo para resolver a vida do atleta</h2>
+<p>O cadastro é para entrar no aplicativo, não para uma competição específica. Depois de cadastrado, o atleta guarda os documentos, recebe alertas de vencimento, escolhe a arma, se inscreve nas provas e acompanha resultados e histórico.</p>
+<div class="steps">
+<div class="step"><div class="num">1</div><div><h3>Cadastro no aplicativo</h3><p>Nome, WhatsApp e e-mail. O clube envia um único link ou QR Code.</p></div></div>
+<div class="step"><div class="num">2</div><div><h3>Documentos e armas</h3><p>CR, CRAF e guia de trânsito de cada arma, com foto ou PDF e alertas faltando 30, 15 e 7 dias.</p></div></div>
+<div class="step"><div class="num">3</div><div><h3>Inscrição na competição</h3><p>Arma própria cadastrada ou arma cedida pelo clube por categoria.</p></div></div>
+<div class="step"><div class="num">4</div><div><h3>Secretaria no dia da prova</h3><p>Check-in por QR Code, inscrição na hora e lançamento de tempo, pontuação e penalidade.</p></div></div>
+</div>
+<div class="callout"><strong>Segurança:</strong> nesta demonstração tudo é fictício. Na versão real, CR, CRAF e guias ficam protegidos e só o atleta e a organização autorizada conseguem abrir.</div>
+</section>
 
-  <div class="layout">
-    <section>
-      <div class="panel">
-        <div class="step"><div class="stepnum">1</div><div><h3>O clube envia um único link</h3><p>Manda no grupo ou deixa o QR Code na recepção.</p></div></div>
-        <div class="linkbox"><small>LINK DE CADASTRO DO CLUBE • EXEMPLO</small><span id="clubLink">secretaria.tirofacil.com.br/clube-iat/cadastro</span></div>
-        <div class="qrwrap">
-          <div class="qr clubqr" id="clubQr" aria-label="QR Code de exemplo do cadastro do clube"></div>
-          <div class="qrtext"><strong>QR Code da recepção</strong><br>Aponta a câmera e cai no cadastro.</div>
-        </div>
-        <div class="actions">
-          <button class="secondary" id="copyClub">Copiar link do clube</button>
-          <button class="ghost" id="shareClub">Enviar para participantes</button>
-        </div>
+<section class="phonewrap"><div class="phone" id="phone">
+<div class="apphead"><span class="mini">DADOS FICTÍCIOS • TESTE</span><h2 id="headTitle">Entrar no aplicativo</h2><p id="headSub">Cadastro do atleta no Clube de Tiro IAT</p></div>
 
-        <div class="divider"></div>
-        <div class="step"><div class="stepnum">2</div><div><h3>Cadastro pelo participante</h3><p>Preenche uma única vez e cria o próprio acesso.</p></div></div>
-        <div class="formgrid">
-          <div class="full"><label for="name">Nome completo</label><input id="name" value="Carlos Exemplo" autocomplete="name"></div>
-          <div><label for="whatsapp">WhatsApp</label><input id="whatsapp" value="(22) 99999-0000" inputmode="tel" autocomplete="tel"></div>
-          <div><label for="email">E-mail</label><input id="email" value="carlos@exemplo.com" type="email" autocomplete="email"></div>
-          <div class="full"><label for="category">Categoria preferida</label><select id="category"><option>Pistola</option><option>Revólver</option><option>Carabina/Fuzil</option></select></div>
-        </div>
-        <button class="primary" id="generate">Criar meu acesso</button>
+<section class="screen active" id="screen-signup">
+<div class="alert green"><span>✅</span><div><b>Este cadastro é do aplicativo</b>Não é inscrição em uma competição. Depois você escolhe as provas.</div></div>
+<article class="card">
+<h4>Criar meu acesso</h4><p class="muted">O clube envia este link uma vez. Você se cadastra e salva o aplicativo no celular.</p>
+<label for="athleteName">Nome completo</label><input id="athleteName" value="Carlos Exemplo" autocomplete="name">
+<label for="athleteWhats">WhatsApp</label><input id="athleteWhats" value="(22) 99999-0000" inputmode="tel" autocomplete="tel">
+<label for="athleteEmail">E-mail</label><input id="athleteEmail" value="carlos@exemplo.com" type="email" autocomplete="email">
+<button class="primary" id="createAccess">Criar acesso e cadastrar documentos →</button>
+<div class="linkbox"><small>LINK DO CLUBE • EXEMPLO</small>secretaria.tirofacil.com.br/clube-iat/cadastro</div>
+</article>
+<article class="card"><h4>Depois do cadastro</h4><div class="pills"><span class="pill gold">Documentos</span><span class="pill">Alertas de validade</span><span class="pill">Minhas armas</span><span class="pill">Competições</span><span class="pill">Ranking</span><span class="pill">Histórico</span></div></article>
+</section>
 
-        <div class="generated" id="generated">
-          <div class="success"><strong>Cadastro criado!</strong><br>Este é o acesso pessoal do participante. Ele salva no celular e usa o mesmo link em todas as competições.</div>
-          <div class="linkbox" style="margin-top:14px"><small>LINK PESSOAL DO ATLETA • EXEMPLO</small><span id="personalLink">secretaria.tirofacil.com.br/atleta/carlos-exemplo</span></div>
-          <div class="qrwrap">
-            <div class="qr" id="qrCode" aria-label="QR Code de exemplo do link pessoal"></div>
-            <div class="qrtext"><strong>Link pessoal do atleta</strong><br>Ele abre o aplicativo já identificado, acompanha o ranking e vê o histórico de todas as provas.</div>
-          </div>
-          <div class="actions">
-            <button class="secondary" id="copyLink">Copiar meu link</button>
-            <button class="ghost" id="shareLink">Compartilhar</button>
-          </div>
-          <button class="primary" id="openApp">Entrar no aplicativo do atleta ↓</button>
-        </div>
-      </div>
+<section class="screen" id="screen-home">
+<div id="homeAlerts"></div>
+<div class="section"><h3>Próxima competição</h3><span>Inscrições abertas</span></div>
+<article class="card event"><div class="date">Sábado • 10 de janeiro • 10h30</div><h4>Prova de Precisão IAT</h4><p class="muted">Escolha sua arma cadastrada ou uma arma cedida pelo clube.</p><div class="pills"><span class="pill gold">Pistola</span><span class="pill">Revólver</span><span class="pill">Carabina/Fuzil</span><span class="pill">Espingarda</span></div><button class="primary" data-go="competitions">Ver competições e me inscrever</button></article>
+<div class="stats"><div class="stat"><b id="statDocs">5</b><span>documentos</span></div><div class="stat"><b id="statWeapons">3</b><span>armas</span></div><div class="stat"><b id="statHistory">4</b><span>competições</span></div></div>
+<div class="section" style="margin-top:22px"><h3>Meu check-in</h3><span>Dia da prova</span></div>
+<article class="card qrbox"><h4>Mostre na mesa</h4><p class="muted">A organização lê o QR Code e confirma sua presença.</p><div class="qr" id="checkinQr"></div><strong id="checkinName">Carlos Exemplo</strong><div class="muted small" id="checkinInfo">Sem inscrição selecionada</div></article>
+</section>
 
-      <div class="panel orgdemo">
-        <div class="step"><div class="stepnum">3</div><div><h3>A organização lança na Secretaria</h3><p>Você procura pelo nome de quem já se cadastrou e lança o resultado. Ele entra automaticamente no histórico do atleta.</p></div></div>
-        <label for="orgSearch">Procurar participante cadastrado</label>
-        <input id="orgSearch" value="Carlos Exemplo" autocomplete="off">
-        <div class="searchresult" id="orgFound"><strong>Carlos Exemplo encontrado</strong><span>Cadastro feito pelo participante • categoria preferida: Pistola</span></div>
-        <div class="formgrid">
-          <div class="full"><label for="orgCompetition">Competição</label><input id="orgCompetition" value="Prova de Precisão IAT"></div>
-          <div><label for="orgCategory">Categoria</label><select id="orgCategory"><option>Pistola</option><option>Revólver</option><option>Carabina/Fuzil</option></select></div>
-          <div><label for="orgTime">Tempo</label><input id="orgTime" value="17,65s"></div>
-          <div><label for="orgScore">Pontuação</label><input id="orgScore" value="98" inputmode="decimal"></div>
-          <div><label for="orgPenalty">Penalidade</label><input id="orgPenalty" value="0" inputmode="decimal"></div>
-        </div>
-        <button class="primary" id="launchResult">Lançar resultado na Secretaria</button>
-        <p class="sub" style="margin-top:14px">Ao tocar, veja o resultado novo entrar no histórico e no ranking do aplicativo ao lado.</p>
-      </div>
+<section class="screen" id="screen-docs">
+<div class="section"><h3>Meus documentos</h3><span>Foto ou PDF</span></div>
+<div id="docAlerts"></div>
+<article class="card">
+<div class="dochead"><div class="docicon">🪪</div><div class="docmain"><h4>CR do atleta</h4><div class="muted small">Certificado de Registro • exemplo</div></div><span class="status warn">Vence em 22 dias</span></div>
+<label>Validade do CR</label><input type="date" id="crDate" value="2027-01-18">
+<label class="upload">📎 Enviar foto ou PDF do CR<input type="file" accept="image/*,.pdf" data-file="crFile"></label><div class="filename" id="crFile">✓ CR-exemplo.pdf anexado</div>
+<div class="pills"><span class="pill amber">Alerta 30 dias enviado</span><span class="pill">Próximo: 15 dias</span><span class="pill">Depois: 7 dias</span></div>
+</article>
+<div class="section"><h3>Minhas armas</h3><span>CRAF + guia</span></div>
+<div id="weaponsList"></div>
+<article class="card"><h4>Adicionar arma</h4>
+<label>Categoria</label><select id="newWeaponCat"><option>Pistola</option><option>Revólver</option><option>Carabina/Fuzil</option><option>Espingarda</option></select>
+<label>Especificação da arma</label><input id="newWeaponName" placeholder="Ex.: Espingarda Boito calibre 12">
+<label>Validade do CRAF</label><input type="date" id="newCrafDate" value="2028-06-30">
+<label>Validade da guia de trânsito</label><input type="date" id="newGuideDate" value="2027-06-30">
+<button class="secondary" id="addWeapon">Adicionar arma e documentos</button></article>
+<button class="primary" data-go="competitions">Documentos prontos • ver competições →</button>
+</section>
 
-      <div class="panel flow">
-        <h2>Resumo do fluxo</h2>
-        <ol>
-          <li>O clube envia um único link ou mostra o QR Code na recepção.</li>
-          <li>Cada participante se cadastra e recebe o link pessoal.</li>
-          <li>Na prova, a organização procura o nome na Secretaria e lança o resultado.</li>
-          <li>O histórico e o ranking do atleta atualizam automaticamente.</li>
-        </ol>
-      </div>
-    </section>
+<section class="screen" id="screen-competitions">
+<div class="section"><h3>Próximas competições</h3><span>Escolha e inscreva-se</span></div>
+<article class="card event"><div class="date">Sábado • 10 de janeiro • 10h30</div><h4>Prova de Precisão IAT</h4><p class="muted">10 disparos • ranking ao vivo • inscrição também na hora</p>
+<label>Como você vai competir?</label>
+<div class="choice"><button id="ownChoice" class="active">🔫 Arma própria</button><button id="clubChoice">🏛️ Arma do clube</button></div>
+<div id="ownBox"><label>Selecione sua arma cadastrada</label><select id="ownWeapon"></select><div class="muted small" id="ownWeaponInfo" style="margin-top:8px"></div></div>
+<div id="clubBox" class="hidden"><label>Categoria da arma cedida pelo clube</label><select id="clubCategory"><option>Pistola</option><option>Revólver</option><option>Carabina/Fuzil</option><option>Espingarda</option></select><p class="muted small">O clube não precisa cadastrar cada arma cedida.</p></div>
+<button class="primary" id="enroll">Confirmar minha inscrição</button>
+<div id="enrollSuccess"></div></article>
+<article class="card"><div class="date">Sábado • 24 de janeiro • 10h30</div><h4>Desafio das Categorias</h4><p class="muted">Pistola, Revólver, Carabina/Fuzil e Espingarda em rankings separados.</p><button class="ghost" data-toast="Inscrição de exemplo aberta na primeira competição.">Ver detalhes</button></article>
+<button class="secondary" data-go="secretaria">Ver como fica na Secretaria →</button>
+</section>
 
-    <section class="phone-wrap" aria-label="Prévia do aplicativo do atleta">
-      <div class="phone">
-        <div class="apphead">
-          <span class="mini-test">DADOS FICTÍCIOS • TESTE</span>
-          <div class="hello">Olá,</div>
-          <h2 id="helloName">Carlos Exemplo</h2>
-          <p>Suas competições no Clube de Tiro IAT</p>
-        </div>
+<section class="screen" id="screen-ranking">
+<div class="section"><h3>Ranking da prova</h3><span>Exemplo</span></div>
+<div class="tabs" id="rankTabs"></div><div class="card rankcard" id="rankingList"></div>
+<article class="card org"><h4>Organização</h4><p class="muted">Fora do ranking oficial.</p><div id="orgList"></div></article>
+<div class="section" style="margin-top:22px"><h3>Meu histórico</h3><span>Todas as provas</span></div><div id="historyList"></div>
+</section>
 
-        <section class="screen active" id="screen-home">
-          <div class="section-title"><h3>Próxima competição</h3><span>Exemplo</span></div>
-          <article class="card event">
-            <div class="date">Sábado • 10 de janeiro • 10h30</div>
-            <h4>Prova de Precisão IAT</h4>
-            <div class="muted">Inscrição confirmada. Chegue com 30 minutos de antecedência e apresente seu link pessoal na mesa.</div>
-            <div class="meta"><span class="pill gold">Pistola</span><span class="pill">10 disparos</span><span class="pill">Ranking ao vivo</span></div>
-          </article>
-          <div class="stats">
-            <div class="stat"><b id="statCount">4</b><span>competições</span></div>
-            <div class="stat"><b id="statBest">2º</b><span>melhor posição</span></div>
-            <div class="stat"><b id="statFinal">94</b><span>maior final</span></div>
-          </div>
-          <div class="section-title" style="margin-top:22px"><h3>Ranking atual</h3><span>Pistola</span></div>
-          <div class="card rank-card" id="homeRanking"></div>
-          <button class="primary" data-go="ranking">Ver ranking completo</button>
-        </section>
+<section class="screen" id="screen-secretaria">
+<div class="alert green"><span>🖥️</span><div><b>Visão da organização</b>É assim que a prova aparece na Secretaria no dia da competição.</div></div>
+<article class="card"><h4>Check-in e inscritos</h4>
+<label>Selecionar inscrito pelo aplicativo</label><select id="secAthlete"><option>Carlos Exemplo</option><option>Ana Exemplo</option><option>Bruno Exemplo</option></select>
+<div class="success" id="secSelected"></div>
+<div class="actions"><button class="secondary" id="scanQr">Ler QR Code</button><button class="ghost" id="confirmCheckin">Confirmar presença</button></div>
+<div id="checkinResult"></div></article>
+<article class="card"><h4>Inscrever na hora</h4><p class="muted">Para quem chegou sem se inscrever pelo aplicativo.</p>
+<label>Nome do participante</label><input id="walkName" value="Participante na hora">
+<label>Arma</label><select id="walkWeapon"><option>Arma cedida pelo clube • Pistola</option><option>Arma cedida pelo clube • Revólver</option><option>Arma cedida pelo clube • Carabina/Fuzil</option><option>Arma cedida pelo clube • Espingarda</option><option>Arma própria • informar na mesa</option></select>
+<button class="ghost" id="walkEnroll">Adicionar inscrito na hora</button><div id="walkResult"></div></article>
+<article class="card"><h4>Lançar resultado</h4>
+<label>Competição</label><input id="secCompetition" value="Prova de Precisão IAT">
+<label>Categoria</label><select id="secCategory"><option>Pistola</option><option>Revólver</option><option>Carabina/Fuzil</option><option>Espingarda</option></select>
+<label>Especificação da arma</label><input id="secWeapon" value="Pistola Taurus TS9 9mm">
+<label>Tempo</label><input id="secTime" value="17,65s">
+<label>Pontuação</label><input id="secScore" value="98" inputmode="decimal">
+<label>Penalidade (pontos)</label><input id="secPenalty" value="0" inputmode="decimal">
+<button class="primary" id="launchResult">Lançar e atualizar aplicativo do atleta</button></article>
+</section>
 
-        <section class="screen" id="screen-history">
-          <div class="section-title"><h3>Meu histórico</h3><span>Toque para detalhar</span></div>
-          <div id="historyList"></div>
-        </section>
+<section class="screen" id="screen-profile">
+<article class="card" style="text-align:center"><div class="docicon" style="width:88px;height:88px;border-radius:28px;font-size:32px;margin:auto" id="avatar">CE</div><h4 id="profileName" style="font-size:26px">Carlos Exemplo</h4><p class="muted" id="profileContact">(22) 99999-0000<br>carlos@exemplo.com</p><div class="linkbox" style="text-align:left"><small>MEU LINK PESSOAL • TESTE</small><span id="personalLink">secretaria.tirofacil.com.br/atleta/carlos-exemplo</span></div><button class="secondary" id="copyPersonal">Copiar meu link</button></article>
+<article class="card"><h4>Alertas do aplicativo</h4><div class="pills"><span class="pill gold">Documento vencendo</span><span class="pill">Nova competição</span><span class="pill">Inscrição confirmada</span><span class="pill">Resultado publicado</span></div></article>
+</section>
 
-        <section class="screen" id="screen-detail">
-          <button class="back" data-go="history">← Voltar ao histórico</button>
-          <div class="detail-hero"><small id="detailCategory">PISTOLA</small><h3 id="detailTitle">Prova Estadual Chá de Fraldas</h3><div id="detailDate">27 de dezembro de 2026 • Exemplo</div></div>
-          <div class="detail-grid">
-            <div class="metric"><span>Posição</span><b id="detailPosition">2º</b></div>
-            <div class="metric"><span>Tempo</span><b id="detailTime">18,42s</b></div>
-            <div class="metric"><span>Pontuação</span><b id="detailScore">96</b></div>
-            <div class="metric"><span>Penalidade</span><b id="detailPenalty">−2</b></div>
-            <div class="metric final"><span>Pontuação final</span><b id="detailFinal">94</b></div>
-            <div class="metric"><span>Categoria</span><b id="detailCat2" style="font-size:20px;padding-top:5px">Pistola</b></div>
-          </div>
-          <article class="card" style="margin-top:14px"><h4>Como foi calculado</h4><p class="muted" id="detailCalc">96 pontos − 2 de penalidade = 94 pontos finais. No empate, vence o menor tempo.</p></article>
-          <button class="secondary" style="width:100%" data-go="ranking">Ver ranking desta prova</button>
-        </section>
-
-        <section class="screen" id="screen-ranking">
-          <div class="section-title"><h3>Ranking da prova</h3><span>Exemplo</span></div>
-          <div class="tabs" role="tablist">
-            <button class="tab active" data-cat="Pistola">Pistola</button>
-            <button class="tab" data-cat="Revólver">Revólver</button>
-            <button class="tab" data-cat="Carabina/Fuzil">Carabina/Fuzil</button>
-          </div>
-          <div class="card rank-card" id="rankingList"></div>
-          <article class="card org">
-            <h4>Organização</h4>
-            <p class="muted" style="margin-top:-2px">Fora do ranking oficial.</p>
-            <div id="orgList"></div>
-          </article>
-        </section>
-
-        <section class="screen" id="screen-profile">
-          <article class="card profile">
-            <div class="avatar" id="avatar">CE</div>
-            <h3 id="profileName">Carlos Exemplo</h3>
-            <p>Atleta do Clube de Tiro IAT<br><span id="profileCategory">Categoria preferida: Pistola</span></p>
-            <div class="linkbox" style="text-align:left"><small>MEU LINK PESSOAL • TESTE</small><span id="profileLink">secretaria.tirofacil.com.br/atleta/carlos-exemplo</span></div>
-            <div class="actions">
-              <button class="secondary" id="copyProfile">Copiar link</button>
-              <button class="ghost" id="shareProfile">Compartilhar</button>
-            </div>
-          </article>
-          <article class="card"><h4>Salvar no celular</h4><p class="muted">Na versão real, o atleta abre o link, toca em <strong>Adicionar à Tela de Início</strong> e passa a entrar como aplicativo, sem senha toda vez.</p></article>
-        </section>
-
-        <nav class="bottomnav" aria-label="Navegação do aplicativo">
-          <button class="navbtn active" data-go="home"><span>⌂</span>Início</button>
-          <button class="navbtn" data-go="history"><span>▤</span>Histórico</button>
-          <button class="navbtn" data-go="ranking"><span>🏆</span>Ranking</button>
-          <button class="navbtn" data-go="profile"><span>●</span>Perfil</button>
-        </nav>
-      </div>
-    </section>
-  </div>
+<nav class="bottomnav" id="bottomNav">
+<button class="navbtn active" data-go="home"><span>⌂</span>Início</button>
+<button class="navbtn" data-go="docs"><span>🪪</span>Documentos</button>
+<button class="navbtn" data-go="competitions"><span>🎯</span>Provas</button>
+<button class="navbtn" data-go="ranking"><span>🏆</span>Ranking</button>
+<button class="navbtn" data-go="profile"><span>●</span>Perfil</button>
+</nav>
+</div></section>
+</div>
 </main>
 <div class="toast" id="toast"></div>
+<script src="qrcode.js"></script>
 <script>
-var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this.parsedData=[];for(var b=[],d=0,e=this.data.length;e>d;d++){var f=this.data.charCodeAt(d);f>65536?(b[0]=240|(1835008&f)>>>18,b[1]=128|(258048&f)>>>12,b[2]=128|(4032&f)>>>6,b[3]=128|63&f):f>2048?(b[0]=224|(61440&f)>>>12,b[1]=128|(4032&f)>>>6,b[2]=128|63&f):f>128?(b[0]=192|(1984&f)>>>6,b[1]=128|63&f):b[0]=f,this.parsedData=this.parsedData.concat(b)}this.parsedData.length!=this.data.length&&(this.parsedData.unshift(191),this.parsedData.unshift(187),this.parsedData.unshift(239))}function b(a,b){this.typeNumber=a,this.errorCorrectLevel=b,this.modules=null,this.moduleCount=0,this.dataCache=null,this.dataList=[]}function i(a,b){if(void 0==a.length)throw new Error(a.length+"/"+b);for(var c=0;c<a.length&&0==a[c];)c++;this.num=new Array(a.length-c+b);for(var d=0;d<a.length-c;d++)this.num[d]=a[d+c]}function j(a,b){this.totalCount=a,this.dataCount=b}function k(){this.buffer=[],this.length=0}function m(){return"undefined"!=typeof CanvasRenderingContext2D}function n(){var a=!1,b=navigator.userAgent;return/android/i.test(b)&&(a=!0,aMat=b.toString().match(/android ([0-9]\.[0-9])/i),aMat&&aMat[1]&&(a=parseFloat(aMat[1]))),a}function r(a,b){for(var c=1,e=s(a),f=0,g=l.length;g>=f;f++){var h=0;switch(b){case d.L:h=l[f][0];break;case d.M:h=l[f][1];break;case d.Q:h=l[f][2];break;case d.H:h=l[f][3]}if(h>=e)break;c++}if(c>l.length)throw new Error("Too long data");return c}function s(a){var b=encodeURI(a).toString().replace(/\%[0-9a-fA-F]{2}/g,"a");return b.length+(b.length!=a?3:0)}a.prototype={getLength:function(){return this.parsedData.length},write:function(a){for(var b=0,c=this.parsedData.length;c>b;b++)a.put(this.parsedData[b],8)}},b.prototype={addData:function(b){var c=new a(b);this.dataList.push(c),this.dataCache=null},isDark:function(a,b){if(0>a||this.moduleCount<=a||0>b||this.moduleCount<=b)throw new Error(a+","+b);return this.modules[a][b]},getModuleCount:function(){return this.moduleCount},make:function(){this.makeImpl(!1,this.getBestMaskPattern())},makeImpl:function(a,c){this.moduleCount=4*this.typeNumber+17,this.modules=new Array(this.moduleCount);for(var d=0;d<this.moduleCount;d++){this.modules[d]=new Array(this.moduleCount);for(var e=0;e<this.moduleCount;e++)this.modules[d][e]=null}this.setupPositionProbePattern(0,0),this.setupPositionProbePattern(this.moduleCount-7,0),this.setupPositionProbePattern(0,this.moduleCount-7),this.setupPositionAdjustPattern(),this.setupTimingPattern(),this.setupTypeInfo(a,c),this.typeNumber>=7&&this.setupTypeNumber(a),null==this.dataCache&&(this.dataCache=b.createData(this.typeNumber,this.errorCorrectLevel,this.dataList)),this.mapData(this.dataCache,c)},setupPositionProbePattern:function(a,b){for(var c=-1;7>=c;c++)if(!(-1>=a+c||this.moduleCount<=a+c))for(var d=-1;7>=d;d++)-1>=b+d||this.moduleCount<=b+d||(this.modules[a+c][b+d]=c>=0&&6>=c&&(0==d||6==d)||d>=0&&6>=d&&(0==c||6==c)||c>=2&&4>=c&&d>=2&&4>=d?!0:!1)},getBestMaskPattern:function(){for(var a=0,b=0,c=0;8>c;c++){this.makeImpl(!0,c);var d=f.getLostPoint(this);(0==c||a>d)&&(a=d,b=c)}return b},createMovieClip:function(a,b,c){var d=a.createEmptyMovieClip(b,c),e=1;this.make();for(var f=0;f<this.modules.length;f++)for(var g=f*e,h=0;h<this.modules[f].length;h++){var i=h*e,j=this.modules[f][h];j&&(d.beginFill(0,100),d.moveTo(i,g),d.lineTo(i+e,g),d.lineTo(i+e,g+e),d.lineTo(i,g+e),d.endFill())}return d},setupTimingPattern:function(){for(var a=8;a<this.moduleCount-8;a++)null==this.modules[a][6]&&(this.modules[a][6]=0==a%2);for(var b=8;b<this.moduleCount-8;b++)null==this.modules[6][b]&&(this.modules[6][b]=0==b%2)},setupPositionAdjustPattern:function(){for(var a=f.getPatternPosition(this.typeNumber),b=0;b<a.length;b++)for(var c=0;c<a.length;c++){var d=a[b],e=a[c];if(null==this.modules[d][e])for(var g=-2;2>=g;g++)for(var h=-2;2>=h;h++)this.modules[d+g][e+h]=-2==g||2==g||-2==h||2==h||0==g&&0==h?!0:!1}},setupTypeNumber:function(a){for(var b=f.getBCHTypeNumber(this.typeNumber),c=0;18>c;c++){var d=!a&&1==(1&b>>c);this.modules[Math.floor(c/3)][c%3+this.moduleCount-8-3]=d}for(var c=0;18>c;c++){var d=!a&&1==(1&b>>c);this.modules[c%3+this.moduleCount-8-3][Math.floor(c/3)]=d}},setupTypeInfo:function(a,b){for(var c=this.errorCorrectLevel<<3|b,d=f.getBCHTypeInfo(c),e=0;15>e;e++){var g=!a&&1==(1&d>>e);6>e?this.modules[e][8]=g:8>e?this.modules[e+1][8]=g:this.modules[this.moduleCount-15+e][8]=g}for(var e=0;15>e;e++){var g=!a&&1==(1&d>>e);8>e?this.modules[8][this.moduleCount-e-1]=g:9>e?this.modules[8][15-e-1+1]=g:this.modules[8][15-e-1]=g}this.modules[this.moduleCount-8][8]=!a},mapData:function(a,b){for(var c=-1,d=this.moduleCount-1,e=7,g=0,h=this.moduleCount-1;h>0;h-=2)for(6==h&&h--;;){for(var i=0;2>i;i++)if(null==this.modules[d][h-i]){var j=!1;g<a.length&&(j=1==(1&a[g]>>>e));var k=f.getMask(b,d,h-i);k&&(j=!j),this.modules[d][h-i]=j,e--,-1==e&&(g++,e=7)}if(d+=c,0>d||this.moduleCount<=d){d-=c,c=-c;break}}}},b.PAD0=236,b.PAD1=17,b.createData=function(a,c,d){for(var e=j.getRSBlocks(a,c),g=new k,h=0;h<d.length;h++){var i=d[h];g.put(i.mode,4),g.put(i.getLength(),f.getLengthInBits(i.mode,a)),i.write(g)}for(var l=0,h=0;h<e.length;h++)l+=e[h].dataCount;if(g.getLengthInBits()>8*l)throw new Error("code length overflow. ("+g.getLengthInBits()+">"+8*l+")");for(g.getLengthInBits()+4<=8*l&&g.put(0,4);0!=g.getLengthInBits()%8;)g.putBit(!1);for(;;){if(g.getLengthInBits()>=8*l)break;if(g.put(b.PAD0,8),g.getLengthInBits()>=8*l)break;g.put(b.PAD1,8)}return b.createBytes(g,e)},b.createBytes=function(a,b){for(var c=0,d=0,e=0,g=new Array(b.length),h=new Array(b.length),j=0;j<b.length;j++){var k=b[j].dataCount,l=b[j].totalCount-k;d=Math.max(d,k),e=Math.max(e,l),g[j]=new Array(k);for(var m=0;m<g[j].length;m++)g[j][m]=255&a.buffer[m+c];c+=k;var n=f.getErrorCorrectPolynomial(l),o=new i(g[j],n.getLength()-1),p=o.mod(n);h[j]=new Array(n.getLength()-1);for(var m=0;m<h[j].length;m++){var q=m+p.getLength()-h[j].length;h[j][m]=q>=0?p.get(q):0}}for(var r=0,m=0;m<b.length;m++)r+=b[m].totalCount;for(var s=new Array(r),t=0,m=0;d>m;m++)for(var j=0;j<b.length;j++)m<g[j].length&&(s[t++]=g[j][m]);for(var m=0;e>m;m++)for(var j=0;j<b.length;j++)m<h[j].length&&(s[t++]=h[j][m]);return s};for(var c={MODE_NUMBER:1,MODE_ALPHA_NUM:2,MODE_8BIT_BYTE:4,MODE_KANJI:8},d={L:1,M:0,Q:3,H:2},e={PATTERN000:0,PATTERN001:1,PATTERN010:2,PATTERN011:3,PATTERN100:4,PATTERN101:5,PATTERN110:6,PATTERN111:7},f={PATTERN_POSITION_TABLE:[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],G15:1335,G18:7973,G15_MASK:21522,getBCHTypeInfo:function(a){for(var b=a<<10;f.getBCHDigit(b)-f.getBCHDigit(f.G15)>=0;)b^=f.G15<<f.getBCHDigit(b)-f.getBCHDigit(f.G15);return(a<<10|b)^f.G15_MASK},getBCHTypeNumber:function(a){for(var b=a<<12;f.getBCHDigit(b)-f.getBCHDigit(f.G18)>=0;)b^=f.G18<<f.getBCHDigit(b)-f.getBCHDigit(f.G18);return a<<12|b},getBCHDigit:function(a){for(var b=0;0!=a;)b++,a>>>=1;return b},getPatternPosition:function(a){return f.PATTERN_POSITION_TABLE[a-1]},getMask:function(a,b,c){switch(a){case e.PATTERN000:return 0==(b+c)%2;case e.PATTERN001:return 0==b%2;case e.PATTERN010:return 0==c%3;case e.PATTERN011:return 0==(b+c)%3;case e.PATTERN100:return 0==(Math.floor(b/2)+Math.floor(c/3))%2;case e.PATTERN101:return 0==b*c%2+b*c%3;case e.PATTERN110:return 0==(b*c%2+b*c%3)%2;case e.PATTERN111:return 0==(b*c%3+(b+c)%2)%2;default:throw new Error("bad maskPattern:"+a)}},getErrorCorrectPolynomial:function(a){for(var b=new i([1],0),c=0;a>c;c++)b=b.multiply(new i([1,g.gexp(c)],0));return b},getLengthInBits:function(a,b){if(b>=1&&10>b)switch(a){case c.MODE_NUMBER:return 10;case c.MODE_ALPHA_NUM:return 9;case c.MODE_8BIT_BYTE:return 8;case c.MODE_KANJI:return 8;default:throw new Error("mode:"+a)}else if(27>b)switch(a){case c.MODE_NUMBER:return 12;case c.MODE_ALPHA_NUM:return 11;case c.MODE_8BIT_BYTE:return 16;case c.MODE_KANJI:return 10;default:throw new Error("mode:"+a)}else{if(!(41>b))throw new Error("type:"+b);switch(a){case c.MODE_NUMBER:return 14;case c.MODE_ALPHA_NUM:return 13;case c.MODE_8BIT_BYTE:return 16;case c.MODE_KANJI:return 12;default:throw new Error("mode:"+a)}}},getLostPoint:function(a){for(var b=a.getModuleCount(),c=0,d=0;b>d;d++)for(var e=0;b>e;e++){for(var f=0,g=a.isDark(d,e),h=-1;1>=h;h++)if(!(0>d+h||d+h>=b))for(var i=-1;1>=i;i++)0>e+i||e+i>=b||(0!=h||0!=i)&&g==a.isDark(d+h,e+i)&&f++;f>5&&(c+=3+f-5)}for(var d=0;b-1>d;d++)for(var e=0;b-1>e;e++){var j=0;a.isDark(d,e)&&j++,a.isDark(d+1,e)&&j++,a.isDark(d,e+1)&&j++,a.isDark(d+1,e+1)&&j++,(0==j||4==j)&&(c+=3)}for(var d=0;b>d;d++)for(var e=0;b-6>e;e++)a.isDark(d,e)&&!a.isDark(d,e+1)&&a.isDark(d,e+2)&&a.isDark(d,e+3)&&a.isDark(d,e+4)&&!a.isDark(d,e+5)&&a.isDark(d,e+6)&&(c+=40);for(var e=0;b>e;e++)for(var d=0;b-6>d;d++)a.isDark(d,e)&&!a.isDark(d+1,e)&&a.isDark(d+2,e)&&a.isDark(d+3,e)&&a.isDark(d+4,e)&&!a.isDark(d+5,e)&&a.isDark(d+6,e)&&(c+=40);for(var k=0,e=0;b>e;e++)for(var d=0;b>d;d++)a.isDark(d,e)&&k++;var l=Math.abs(100*k/b/b-50)/5;return c+=10*l}},g={glog:function(a){if(1>a)throw new Error("glog("+a+")");return g.LOG_TABLE[a]},gexp:function(a){for(;0>a;)a+=255;for(;a>=256;)a-=255;return g.EXP_TABLE[a]},EXP_TABLE:new Array(256),LOG_TABLE:new Array(256)},h=0;8>h;h++)g.EXP_TABLE[h]=1<<h;for(var h=8;256>h;h++)g.EXP_TABLE[h]=g.EXP_TABLE[h-4]^g.EXP_TABLE[h-5]^g.EXP_TABLE[h-6]^g.EXP_TABLE[h-8];for(var h=0;255>h;h++)g.LOG_TABLE[g.EXP_TABLE[h]]=h;i.prototype={get:function(a){return this.num[a]},getLength:function(){return this.num.length},multiply:function(a){for(var b=new Array(this.getLength()+a.getLength()-1),c=0;c<this.getLength();c++)for(var d=0;d<a.getLength();d++)b[c+d]^=g.gexp(g.glog(this.get(c))+g.glog(a.get(d)));return new i(b,0)},mod:function(a){if(this.getLength()-a.getLength()<0)return this;for(var b=g.glog(this.get(0))-g.glog(a.get(0)),c=new Array(this.getLength()),d=0;d<this.getLength();d++)c[d]=this.get(d);for(var d=0;d<a.getLength();d++)c[d]^=g.gexp(g.glog(a.get(d))+b);return new i(c,0).mod(a)}},j.RS_BLOCK_TABLE=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],j.getRSBlocks=function(a,b){var c=j.getRsBlockTable(a,b);if(void 0==c)throw new Error("bad rs block @ typeNumber:"+a+"/errorCorrectLevel:"+b);for(var d=c.length/3,e=[],f=0;d>f;f++)for(var g=c[3*f+0],h=c[3*f+1],i=c[3*f+2],k=0;g>k;k++)e.push(new j(h,i));return e},j.getRsBlockTable=function(a,b){switch(b){case d.L:return j.RS_BLOCK_TABLE[4*(a-1)+0];case d.M:return j.RS_BLOCK_TABLE[4*(a-1)+1];case d.Q:return j.RS_BLOCK_TABLE[4*(a-1)+2];case d.H:return j.RS_BLOCK_TABLE[4*(a-1)+3];default:return void 0}},k.prototype={get:function(a){var b=Math.floor(a/8);return 1==(1&this.buffer[b]>>>7-a%8)},put:function(a,b){for(var c=0;b>c;c++)this.putBit(1==(1&a>>>b-c-1))},getLengthInBits:function(){return this.length},putBit:function(a){var b=Math.floor(this.length/8);this.buffer.length<=b&&this.buffer.push(0),a&&(this.buffer[b]|=128>>>this.length%8),this.length++}};var l=[[17,14,11,7],[32,26,20,14],[53,42,32,24],[78,62,46,34],[106,84,60,44],[134,106,74,58],[154,122,86,64],[192,152,108,84],[230,180,130,98],[271,213,151,119],[321,251,177,137],[367,287,203,155],[425,331,241,177],[458,362,258,194],[520,412,292,220],[586,450,322,250],[644,504,364,280],[718,560,394,310],[792,624,442,338],[858,666,482,382],[929,711,509,403],[1003,779,565,439],[1091,857,611,461],[1171,911,661,511],[1273,997,715,535],[1367,1059,751,593],[1465,1125,805,625],[1528,1190,868,658],[1628,1264,908,698],[1732,1370,982,742],[1840,1452,1030,790],[1952,1538,1112,842],[2068,1628,1168,898],[2188,1722,1228,958],[2303,1809,1283,983],[2431,1911,1351,1051],[2563,1989,1423,1093],[2699,2099,1499,1139],[2809,2213,1579,1219],[2953,2331,1663,1273]],o=function(){var a=function(a,b){this._el=a,this._htOption=b};return a.prototype.draw=function(a){function g(a,b){var c=document.createElementNS("http://www.w3.org/2000/svg",a);for(var d in b)b.hasOwnProperty(d)&&c.setAttribute(d,b[d]);return c}var b=this._htOption,c=this._el,d=a.getModuleCount();Math.floor(b.width/d),Math.floor(b.height/d),this.clear();var h=g("svg",{viewBox:"0 0 "+String(d)+" "+String(d),width:"100%",height:"100%",fill:b.colorLight});h.setAttributeNS("http://www.w3.org/2000/xmlns/","xmlns:xlink","http://www.w3.org/1999/xlink"),c.appendChild(h),h.appendChild(g("rect",{fill:b.colorDark,width:"1",height:"1",id:"template"}));for(var i=0;d>i;i++)for(var j=0;d>j;j++)if(a.isDark(i,j)){var k=g("use",{x:String(i),y:String(j)});k.setAttributeNS("http://www.w3.org/1999/xlink","href","#template"),h.appendChild(k)}},a.prototype.clear=function(){for(;this._el.hasChildNodes();)this._el.removeChild(this._el.lastChild)},a}(),p="svg"===document.documentElement.tagName.toLowerCase(),q=p?o:m()?function(){function a(){this._elImage.src=this._elCanvas.toDataURL("image/png"),this._elImage.style.display="block",this._elCanvas.style.display="none"}function d(a,b){var c=this;if(c._fFail=b,c._fSuccess=a,null===c._bSupportDataURI){var d=document.createElement("img"),e=function(){c._bSupportDataURI=!1,c._fFail&&_fFail.call(c)},f=function(){c._bSupportDataURI=!0,c._fSuccess&&c._fSuccess.call(c)};return d.onabort=e,d.onerror=e,d.onload=f,d.src="data:image/gif;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAFCAYAAACNbyblAAAAHElEQVQI12P4//8/w38GIAXDIBKE0DHxgljNBAAO9TXL0Y4OHwAAAABJRU5ErkJggg==",void 0}c._bSupportDataURI===!0&&c._fSuccess?c._fSuccess.call(c):c._bSupportDataURI===!1&&c._fFail&&c._fFail.call(c)}if(this._android&&this._android<=2.1){var b=1/window.devicePixelRatio,c=CanvasRenderingContext2D.prototype.drawImage;CanvasRenderingContext2D.prototype.drawImage=function(a,d,e,f,g,h,i,j){if("nodeName"in a&&/img/i.test(a.nodeName))for(var l=arguments.length-1;l>=1;l--)arguments[l]=arguments[l]*b;else"undefined"==typeof j&&(arguments[1]*=b,arguments[2]*=b,arguments[3]*=b,arguments[4]*=b);c.apply(this,arguments)}}var e=function(a,b){this._bIsPainted=!1,this._android=n(),this._htOption=b,this._elCanvas=document.createElement("canvas"),this._elCanvas.width=b.width,this._elCanvas.height=b.height,a.appendChild(this._elCanvas),this._el=a,this._oContext=this._elCanvas.getContext("2d"),this._bIsPainted=!1,this._elImage=document.createElement("img"),this._elImage.style.display="none",this._el.appendChild(this._elImage),this._bSupportDataURI=null};return e.prototype.draw=function(a){var b=this._elImage,c=this._oContext,d=this._htOption,e=a.getModuleCount(),f=d.width/e,g=d.height/e,h=Math.round(f),i=Math.round(g);b.style.display="none",this.clear();for(var j=0;e>j;j++)for(var k=0;e>k;k++){var l=a.isDark(j,k),m=k*f,n=j*g;c.strokeStyle=l?d.colorDark:d.colorLight,c.lineWidth=1,c.fillStyle=l?d.colorDark:d.colorLight,c.fillRect(m,n,f,g),c.strokeRect(Math.floor(m)+.5,Math.floor(n)+.5,h,i),c.strokeRect(Math.ceil(m)-.5,Math.ceil(n)-.5,h,i)}this._bIsPainted=!0},e.prototype.makeImage=function(){this._bIsPainted&&d.call(this,a)},e.prototype.isPainted=function(){return this._bIsPainted},e.prototype.clear=function(){this._oContext.clearRect(0,0,this._elCanvas.width,this._elCanvas.height),this._bIsPainted=!1},e.prototype.round=function(a){return a?Math.floor(1e3*a)/1e3:a},e}():function(){var a=function(a,b){this._el=a,this._htOption=b};return a.prototype.draw=function(a){for(var b=this._htOption,c=this._el,d=a.getModuleCount(),e=Math.floor(b.width/d),f=Math.floor(b.height/d),g=['<table style="border:0;border-collapse:collapse;">'],h=0;d>h;h++){g.push("<tr>");for(var i=0;d>i;i++)g.push('<td style="border:0;border-collapse:collapse;padding:0;margin:0;width:'+e+"px;height:"+f+"px;background-color:"+(a.isDark(h,i)?b.colorDark:b.colorLight)+';"></td>');g.push("</tr>")}g.push("</table>"),c.innerHTML=g.join("");var j=c.childNodes[0],k=(b.width-j.offsetWidth)/2,l=(b.height-j.offsetHeight)/2;k>0&&l>0&&(j.style.margin=l+"px "+k+"px")},a.prototype.clear=function(){this._el.innerHTML=""},a}();QRCode=function(a,b){if(this._htOption={width:256,height:256,typeNumber:4,colorDark:"#000000",colorLight:"#ffffff",correctLevel:d.H},"string"==typeof b&&(b={text:b}),b)for(var c in b)this._htOption[c]=b[c];"string"==typeof a&&(a=document.getElementById(a)),this._android=n(),this._el=a,this._oQRCode=null,this._oDrawing=new q(this._el,this._htOption),this._htOption.text&&this.makeCode(this._htOption.text)},QRCode.prototype.makeCode=function(a){this._oQRCode=new b(r(a,this._htOption.correctLevel),this._htOption.correctLevel),this._oQRCode.addData(a),this._oQRCode.make(),this._el.title=a,this._oDrawing.draw(this._oQRCode),this.makeImage()},QRCode.prototype.makeImage=function(){"function"==typeof this._oDrawing.makeImage&&(!this._android||this._android>=3)&&this._oDrawing.makeImage()},QRCode.prototype.clear=function(){this._oDrawing.clear()},QRCode.CorrectLevel=d}();
-</script>
-<script>
-const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const historyData=[
- {title:'Prova Estadual Chá de Fraldas',date:'27 de dezembro de 2026',category:'Pistola',position:'2º',score:96,penalty:2,final:94,time:'18,42s'},
- {title:'Prova de Precisão IAT',date:'13 de dezembro de 2026',category:'Pistola',position:'4º',score:91,penalty:0,final:91,time:'21,08s'},
- {title:'Desafio Revólver do Clube',date:'29 de novembro de 2026',category:'Revólver',position:'3º',score:88,penalty:5,final:83,time:'24,71s'},
- {title:'Prova Carabina/Fuzil',date:'15 de novembro de 2026',category:'Carabina/Fuzil',position:'5º',score:90,penalty:0,final:90,time:'19,36s'}
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const demoToday=new Date('2026-12-27T12:00:00');
+let athlete={name:'Carlos Exemplo',whats:'(22) 99999-0000',email:'carlos@exemplo.com'};
+let weapons=[
+{id:1,cat:'Pistola',name:'Pistola Taurus TS9 9mm',craf:'2028-03-15',guide:'2027-01-03',crafFile:'CRAF-TS9-exemplo.pdf',guideFile:'Guia-TS9-exemplo.pdf'},
+{id:2,cat:'Revólver',name:'Revólver Taurus RT66 .357 Magnum',craf:'2028-08-20',guide:'2027-08-20',crafFile:'CRAF-RT66-exemplo.pdf',guideFile:'Guia-RT66-exemplo.pdf'},
+{id:3,cat:'Carabina/Fuzil',name:'Carabina CBC Puma .38 SPL',craf:'2027-12-10',guide:'2027-02-05',crafFile:'CRAF-Puma-exemplo.pdf',guideFile:'Guia-Puma-exemplo.pdf'}
 ];
-const rankings={
- 'Pistola':[
-  {name:'Ana Exemplo',score:97,penalty:0,final:97,time:'17,90s'},
-  {name:'Carlos Exemplo',score:96,penalty:2,final:94,time:'18,42s',me:true},
-  {name:'Bruno Exemplo',score:94,penalty:0,final:94,time:'19,10s'},
-  {name:'Diego Exemplo',score:89,penalty:3,final:86,time:'20,04s'}
- ],
- 'Revólver':[
-  {name:'Marina Exemplo',score:92,penalty:0,final:92,time:'22,18s'},
-  {name:'Paulo Exemplo',score:90,penalty:2,final:88,time:'21,77s'},
-  {name:'Carlos Exemplo',score:88,penalty:5,final:83,time:'24,71s',me:true}
- ],
- 'Carabina/Fuzil':[
-  {name:'Rafael Exemplo',score:98,penalty:0,final:98,time:'16,85s'},
-  {name:'Juliana Exemplo',score:95,penalty:0,final:95,time:'18,02s'},
-  {name:'Carlos Exemplo',score:90,penalty:0,final:90,time:'19,36s',me:true}
- ]
+let registration=null,currentRank='Pistola';
+let historyData=[
+{title:'Prova Estadual Chá de Fraldas',date:'27 de dezembro de 2026',cat:'Pistola',weapon:'Pistola Taurus TS9 9mm',pos:'2º',score:96,penalty:2,final:94,time:'18,42s'},
+{title:'Prova de Precisão IAT',date:'13 de dezembro de 2026',cat:'Pistola',weapon:'Pistola Taurus TS9 9mm',pos:'4º',score:91,penalty:0,final:91,time:'21,08s'},
+{title:'Desafio Revólver do Clube',date:'29 de novembro de 2026',cat:'Revólver',weapon:'Revólver Taurus RT66 .357 Magnum',pos:'3º',score:88,penalty:5,final:83,time:'24,71s'},
+{title:'Prova Carabina/Fuzil',date:'15 de novembro de 2026',cat:'Carabina/Fuzil',weapon:'Carabina CBC Puma .38 SPL',pos:'5º',score:90,penalty:0,final:90,time:'19,36s'}
+];
+let rankings={
+'Pistola':[{name:'Ana Exemplo',weapon:'Pistola própria',score:97,penalty:0,final:97,time:'17,90s'},{name:'Carlos Exemplo',weapon:'Pistola Taurus TS9 9mm',score:96,penalty:2,final:94,time:'18,42s',me:true},{name:'Bruno Exemplo',weapon:'Arma do clube',score:94,penalty:0,final:94,time:'19,10s'}],
+'Revólver':[{name:'Marina Exemplo',weapon:'Revólver próprio',score:92,penalty:0,final:92,time:'22,18s'},{name:'Carlos Exemplo',weapon:'Revólver Taurus RT66',score:88,penalty:5,final:83,time:'24,71s',me:true}],
+'Carabina/Fuzil':[{name:'Rafael Exemplo',weapon:'Carabina própria',score:98,penalty:0,final:98,time:'16,85s'},{name:'Carlos Exemplo',weapon:'Carabina CBC Puma',score:90,penalty:0,final:90,time:'19,36s',me:true}],
+'Espingarda':[{name:'Juliana Exemplo',weapon:'Arma do clube',score:93,penalty:0,final:93,time:'20,15s'},{name:'Paulo Exemplo',weapon:'Espingarda própria',score:89,penalty:3,final:86,time:'19,80s'}]
 };
-const org=[
- {name:'Felipe Cruz',final:99,time:'15,80s'},
- {name:'Leonardo Teixeira',final:96,time:'17,25s'},
- {name:'Marcelo Pinto',final:93,time:'18,60s'}
-];
-function slugify(v){return v.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'participante'}
-function initials(v){return v.trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase()||'AT'}
-function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
-function esc(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function currentLink(){return 'secretaria.tirofacil.com.br/atleta/'+slugify($('#name').value)}
-function clubLink(){return 'secretaria.tirofacil.com.br/clube-iat/cadastro'}
-function updateIdentity(){
- const name=$('#name').value.trim()||'Participante Exemplo', link=currentLink();
- $('#personalLink').textContent=link;$('#profileLink').textContent=link;$('#helloName').textContent=name;$('#profileName').textContent=name;
- $('#avatar').textContent=initials(name);$('#profileCategory').textContent='Categoria preferida: '+$('#category').value;$('#orgSearch').value=name;$('#orgFound').innerHTML='<strong>'+esc(name)+' encontrado</strong><span>Cadastro feito pelo participante • categoria preferida: '+esc($('#category').value)+'</span>';
- const qr=$('#qrCode');qr.innerHTML='';new QRCode(qr,{text:'https://'+link,width:240,height:240,colorDark:'#07182d',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
- $$('.rank-name').forEach(el=>{if(el.dataset.me==='1')el.childNodes[0].textContent=name});
- const cqr=$('#clubQr');cqr.innerHTML='';new QRCode(cqr,{text:'https://'+clubLink(),width:220,height:220,colorDark:'#07182d',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
+const org=[{name:'Felipe Cruz',final:99,time:'15,80s'},{name:'Leonardo Teixeira',final:96,time:'17,25s'},{name:'Marcelo Pinto',final:94,time:'18,05s'}];
+const titles={signup:['Entrar no aplicativo','Cadastro do atleta no Clube de Tiro IAT'],home:['Olá, Carlos','Documentos, competições e resultados'],docs:['Meus documentos','CR, CRAF e guia de trânsito'],competitions:['Competições','Inscreva-se com sua arma ou arma do clube'],ranking:['Ranking e histórico','Suas provas no Clube de Tiro IAT'],secretaria:['Secretaria da prova','Visão da organização no dia da competição'],profile:['Meu perfil','Acesso pessoal do atleta']};
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2800)}
+function slug(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'atleta'}
+function fmtDate(iso){return new Date(iso+'T12:00:00').toLocaleDateString('pt-BR',{day:'2-digit',month:'short',year:'numeric'})}
+function days(iso){return Math.ceil((new Date(iso+'T12:00:00')-demoToday)/86400000)}
+function status(iso){const d=days(iso);if(d<0)return['Vencido','bad',d];if(d<=7)return['Vence em '+d+' dias','bad',d];if(d<=30)return['Vence em '+d+' dias','warn',d];return['Válido','ok',d]}
+function show(screen){
+$$('.screen').forEach(s=>s.classList.toggle('active',s.id==='screen-'+screen));
+$$('.flowbtn').forEach(b=>b.classList.toggle('active',b.dataset.screen===screen||(screen==='home'&&b.dataset.screen==='signup')||(screen==='ranking'&&b.dataset.screen==='competitions')||(screen==='profile'&&b.dataset.screen==='signup')));
+$$('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.go===screen));
+let title=titles[screen][0];if(screen==='home')title='Olá, '+athlete.name.split(' ')[0];
+$('#headTitle').textContent=title;$('#headSub').textContent=titles[screen][1];
+$('#phone').scrollTop=0;
 }
-function rankLine(r,i,orgMode=false){
- return `<div class="rank-line ${r.me?'me':''}"><div class="rank-num">${i+1}º</div><div><div class="rank-name" ${r.me?'data-me="1"':''}>${esc(r.me?($('#name').value.trim()||r.name):r.name)}${orgMode?'<span class="org-tag">ORGANIZAÇÃO</span>':''}</div><div class="rank-sub">${r.penalty?`${r.score} − ${r.penalty} penalidade • `:''}${r.time}</div></div><div class="rank-score">${r.final}<span>pontos finais</span></div></div>`
+function renderAlerts(){
+const alerts=[];
+const cr=days($('#crDate').value);if(cr<=30)alerts.push(['amber','⚠️','CR vencendo','Seu CR vence em '+cr+' dias. Avisos faltando 30, 15 e 7 dias.']);
+weapons.forEach(w=>{const g=days(w.guide);if(g<=30)alerts.push([g<=7?'red':'amber',g<=7?'🚨':'⚠️','Guia de trânsito vencendo',w.name+': vence em '+g+' dias.']);const c=days(w.craf);if(c<=30)alerts.push(['amber','⚠️','CRAF vencendo',w.name+': vence em '+c+' dias.'])});
+const html=alerts.length?alerts.map(a=>`<div class="alert ${a[0]}"><span>${a[1]}</span><div><b>${a[2]}</b>${a[3]}</div></div>`).join(''):'<div class="alert green"><span>✅</span><div><b>Documentos em dia</b>Nenhum vencimento nos próximos 30 dias.</div></div>';
+$('#homeAlerts').innerHTML=html;$('#docAlerts').innerHTML=html;
 }
-function renderRanking(cat='Pistola'){
- $('#rankingList').innerHTML=rankings[cat].map((r,i)=>rankLine(r,i)).join('');
- $('#homeRanking').innerHTML=rankings.Pistola.slice(0,3).map((r,i)=>rankLine(r,i)).join('');
- $('#orgList').innerHTML=org.map((r,i)=>rankLine(r,i,true)).join('');
+function renderWeapons(){
+$('#weaponsList').innerHTML=weapons.map(w=>{const c=status(w.craf),g=status(w.guide);return `<article class="card weapon"><div class="dochead"><div class="docicon">🔫</div><div class="docmain"><h4>${w.name}</h4><div class="muted small">Categoria: ${w.cat}</div></div></div><div class="docmini"><div class="miniDoc"><b>CRAF</b><span>Validade: ${fmtDate(w.craf)}<br>${w.crafFile}</span><div style="margin-top:8px"><span class="status ${c[1]}">${c[0]}</span></div><label class="upload">📎 Foto/PDF<input type="file" accept="image/*,.pdf" data-weapon-file="${w.id}:crafFile"></label></div><div class="miniDoc"><b>Guia de trânsito</b><span>Validade: ${fmtDate(w.guide)}<br>${w.guideFile}</span><div style="margin-top:8px"><span class="status ${g[1]}">${g[0]}</span></div><label class="upload">📎 Foto/PDF<input type="file" accept="image/*,.pdf" data-weapon-file="${w.id}:guideFile"></label></div></div></article>`}).join('');
+$('#ownWeapon').innerHTML=weapons.map(w=>`<option value="${w.id}">${w.cat} • ${w.name}</option>`).join('');
+updateOwnInfo();bindFileInputs();renderAlerts();
+$('#statWeapons').textContent=weapons.length;$('#statDocs').textContent=1+weapons.length*2;
+}
+function selectedWeapon(){return weapons.find(w=>w.id==$('#ownWeapon').value)||weapons[0]}
+function updateOwnInfo(){const w=selectedWeapon();if(!w)return;$('#ownWeaponInfo').innerHTML=`CRAF válido até ${fmtDate(w.craf)} • Guia até ${fmtDate(w.guide)}`}
+function bindFileInputs(){
+$$('[data-file]').forEach(inp=>inp.onchange=()=>{if(inp.files[0]){$('#'+inp.dataset.file).textContent='✓ '+inp.files[0].name+' anexado';toast('Documento anexado na demonstração.')}});
+$$('[data-weapon-file]').forEach(inp=>inp.onchange=()=>{if(!inp.files[0])return;const [id,field]=inp.dataset.weaponFile.split(':');const w=weapons.find(x=>x.id==id);w[field]=inp.files[0].name;renderWeapons();toast('Documento da arma anexado.')});
+}
+function renderRanking(){
+$('#rankTabs').innerHTML=Object.keys(rankings).map(c=>`<button class="tab ${c===currentRank?'active':''}" data-rank="${c}">${c}</button>`).join('');
+$$('[data-rank]').forEach(b=>b.onclick=()=>{currentRank=b.dataset.rank;renderRanking()});
+const rows=[...rankings[currentRank]].sort((a,b)=>b.final-a.final||parseFloat(a.time.replace(',','.'))-parseFloat(b.time.replace(',','.')));
+$('#rankingList').innerHTML=rows.map((r,i)=>`<div class="rankline ${r.me?'me':''}"><div class="ranknum">${i+1}</div><div><div class="rankname">${r.name}</div><div class="ranksub">${r.weapon} • ${r.score} − ${r.penalty} penalidade</div></div><div class="rankscore">${r.final}<span>${r.time}</span></div></div>`).join('');
+$('#orgList').innerHTML=org.map((r,i)=>`<div class="rankline"><div class="ranknum">${i+1}</div><div><div class="rankname">${r.name}<span class="orgtag">Organização</span></div><div class="ranksub">Fora do ranking oficial</div></div><div class="rankscore">${r.final}<span>${r.time}</span></div></div>`).join('');
 }
 function renderHistory(){
- $('#historyList').innerHTML=historyData.map((h,i)=>`<button class="result-row" data-history="${i}"><span class="pos">${h.position}</span><span class="result-main"><strong>${esc(h.title)}</strong><span>${h.date} • ${h.category}<br>${h.score} pontos ${h.penalty?`− ${h.penalty} penalidade`:''} • ${h.time}</span></span><span class="score"><b>${h.final}</b><span>final</span></span></button>`).join('');
- $$('[data-history]').forEach(btn=>btn.onclick=()=>openDetail(historyData[+btn.dataset.history]));
+$('#historyList').innerHTML=historyData.map(h=>`<button class="historyrow" data-toast="${h.title}: ${h.score} − ${h.penalty} = ${h.final} pontos finais."><div class="pos">${h.pos}</div><div class="historymain"><strong>${h.title}</strong><span>${h.date} • ${h.cat}<br>${h.weapon}</span></div><div class="score"><b>${h.final}</b><span>${h.time}</span></div></button>`).join('');
+$$('#historyList [data-toast]').forEach(b=>b.onclick=()=>toast(b.dataset.toast));
+$('#statHistory').textContent=historyData.length;
 }
-function openDetail(h){
- $('#detailTitle').textContent=h.title;$('#detailDate').textContent=h.date+' • Exemplo';$('#detailCategory').textContent=h.category.toUpperCase();$('#detailCat2').textContent=h.category;
- $('#detailPosition').textContent=h.position;$('#detailTime').textContent=h.time;$('#detailScore').textContent=h.score;$('#detailPenalty').textContent=h.penalty?'−'+h.penalty:'0';$('#detailFinal').textContent=h.final;
- $('#detailCalc').textContent=`${h.score} pontos − ${h.penalty} de penalidade = ${h.final} pontos finais. No empate, vence o menor tempo.`;
- go('detail');
+function updateAthlete(){
+athlete={name:$('#athleteName').value.trim()||'Carlos Exemplo',whats:$('#athleteWhats').value.trim(),email:$('#athleteEmail').value.trim()};
+const link='secretaria.tirofacil.com.br/atleta/'+slug(athlete.name);
+$('#personalLink').textContent=link;$('#profileName').textContent=athlete.name;$('#profileContact').innerHTML=athlete.whats+'<br>'+athlete.email;
+$('#avatar').textContent=athlete.name.split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase();
+$('#checkinName').textContent=athlete.name;
+$('#secAthlete').options[0].textContent=athlete.name;$('#secAthlete').options[0].value=athlete.name;
+Object.values(rankings).flat().forEach(r=>{if(r.me)r.name=athlete.name});
+historyData.forEach(h=>{});renderRanking();updateSecretaria();
+const qr=$('#checkinQr');qr.innerHTML='';new QRCode(qr,{text:'https://'+link,width:180,height:180,correctLevel:QRCode.CorrectLevel.M});
 }
-function go(screen){
- $$('.screen').forEach(s=>s.classList.toggle('active',s.id==='screen-'+screen));
- $$('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.go===screen || (screen==='detail'&&b.dataset.go==='history')));
- if(innerWidth<861) $('.phone').scrollIntoView({behavior:'smooth',block:'start'});
+function updateSecretaria(){
+const name=$('#secAthlete').value;
+if(name===athlete.name&&registration){
+$('#secSelected').innerHTML=`<strong>${name} inscrito pelo aplicativo</strong><br>Categoria: ${registration.cat}<br>Arma: ${registration.weapon}<br>WhatsApp e e-mail já preenchidos.`;
+$('#secCategory').value=registration.cat;$('#secWeapon').value=registration.weapon;
+}else{
+$('#secSelected').innerHTML=`<strong>${name}</strong><br>Cadastro encontrado. Categoria e arma serão confirmadas na mesa.`;
 }
-$$('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
-$$('.tab').forEach(t=>t.onclick=()=>{$$('.tab').forEach(x=>x.classList.remove('active'));t.classList.add('active');renderRanking(t.dataset.cat)});
-$('#generate').onclick=()=>{
- if(!$('#name').value.trim()||!$('#whatsapp').value.trim()||!$('#email').value.includes('@')){toast('Preencha nome, WhatsApp e e-mail para criar o acesso.');return}
- updateIdentity();$('#generated').classList.add('show');toast('Cadastro criado! Link pessoal liberado.');
- setTimeout(()=>$('#generated').scrollIntoView({behavior:'smooth',block:'center'}),80);
+}
+$$('.flowbtn').forEach(b=>b.onclick=()=>show(b.dataset.screen));
+$$('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
+$$('[data-toast]').forEach(b=>b.onclick=()=>toast(b.dataset.toast));
+$('#createAccess').onclick=()=>{updateAthlete();toast('Acesso criado. Agora cadastre os documentos.');show('docs')};
+$('#crDate').onchange=renderAlerts;
+$('#ownWeapon').onchange=updateOwnInfo;
+$('#ownChoice').onclick=()=>{$('#ownChoice').classList.add('active');$('#clubChoice').classList.remove('active');$('#ownBox').classList.remove('hidden');$('#clubBox').classList.add('hidden')};
+$('#clubChoice').onclick=()=>{$('#clubChoice').classList.add('active');$('#ownChoice').classList.remove('active');$('#clubBox').classList.remove('hidden');$('#ownBox').classList.add('hidden')};
+$('#addWeapon').onclick=()=>{const name=$('#newWeaponName').value.trim();if(!name){toast('Escreva a especificação da arma.');return}weapons.push({id:Date.now(),cat:$('#newWeaponCat').value,name,craf:$('#newCrafDate').value,guide:$('#newGuideDate').value,crafFile:'CRAF-exemplo.pdf',guideFile:'Guia-exemplo.pdf'});$('#newWeaponName').value='';renderWeapons();toast('Arma adicionada com CRAF e guia.')};
+$('#enroll').onclick=()=>{
+if($('#ownChoice').classList.contains('active')){const w=selectedWeapon();registration={cat:w.cat,weapon:w.name,source:'Arma própria'}}
+else{registration={cat:$('#clubCategory').value,weapon:'Arma cedida pelo clube • '+$('#clubCategory').value,source:'Arma do clube'}}
+$('#enrollSuccess').innerHTML=`<div class="success"><strong>Inscrição confirmada!</strong><br>${registration.source}<br>Categoria: ${registration.cat}<br>${registration.weapon}<br>Mostre seu QR Code na mesa no dia da prova.</div>`;
+$('#checkinInfo').textContent='Prova de Precisão IAT • '+registration.cat+' • '+registration.weapon;
+updateSecretaria();toast('Inscrição confirmada no aplicativo.');
 };
-$('#name').addEventListener('input',updateIdentity);$('#category').addEventListener('change',updateIdentity);
-$('#orgSearch').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase(),name=$('#name').value.trim();$('#orgFound').innerHTML=q&&name.toLowerCase().includes(q)?'<strong>'+esc(name)+' encontrado</strong><span>Cadastro feito pelo participante • categoria preferida: '+esc($('#category').value)+'</span>':'<strong>Nenhum cadastro encontrado</strong><span>Peça para o participante se cadastrar pelo link do clube.</span>'});
-function parseTime(v){return parseFloat(String(v).replace('s','').replace(',','.'))||999}
+$('#secAthlete').onchange=updateSecretaria;
+$('#scanQr').onclick=()=>{$('#checkinResult').innerHTML=`<div class="success"><strong>QR Code lido:</strong> ${athlete.name}<br>${registration?registration.cat+' • '+registration.weapon:'Cadastro encontrado, sem inscrição prévia.'}</div>`;toast('QR Code do atleta reconhecido.')};
+$('#confirmCheckin').onclick=()=>{$('#checkinResult').innerHTML='<div class="success"><strong>Presença confirmada.</strong><br>O atleta já pode ser chamado para a prova.</div>';toast('Check-in confirmado.')};
+$('#walkEnroll').onclick=()=>{const name=$('#walkName').value.trim()||'Participante na hora';$('#walkResult').innerHTML=`<div class="success"><strong>${name} inscrito na hora.</strong><br>${$('#walkWeapon').value}</div>`;toast('Inscrição na hora adicionada.')};
 $('#launchResult').onclick=()=>{
- const name=$('#name').value.trim()||'Participante Exemplo',cat=$('#orgCategory').value,score=parseFloat($('#orgScore').value.replace(',','.'))||0,penalty=parseFloat($('#orgPenalty').value.replace(',','.'))||0,final=score-penalty,time=$('#orgTime').value.trim()||'0,00s';
- let list=rankings[cat].filter(r=>!r.me);list.push({name,score,penalty,final,time,me:true});list.sort((a,b)=>b.final-a.final||parseTime(a.time)-parseTime(b.time));rankings[cat]=list;
- const position=(list.findIndex(r=>r.me)+1)+'º';
- historyData.unshift({title:$('#orgCompetition').value.trim()||'Competição do clube',date:'Hoje • resultado lançado pela organização',category:cat,position,score,penalty,final,time});
- renderHistory();renderRanking(cat);$$('.tab').forEach(t=>t.classList.toggle('active',t.dataset.cat===cat));
- $('#statCount').textContent=historyData.length;$('#statFinal').textContent=Math.max(...historyData.map(h=>h.final));$('#statBest').textContent=Math.min(...historyData.map(h=>parseInt(h.position)))+'º';
- toast('Resultado lançado! Já entrou no histórico do atleta.');go('history');
+const score=parseFloat($('#secScore').value.replace(',','.'))||0,penalty=parseFloat($('#secPenalty').value.replace(',','.'))||0,cat=$('#secCategory').value,weapon=$('#secWeapon').value,time=$('#secTime').value;
+const item={name:athlete.name,weapon,score,penalty,final:score-penalty,time,me:true};
+rankings[cat]=rankings[cat].filter(r=>!r.me);rankings[cat].push(item);currentRank=cat;
+historyData.unshift({title:$('#secCompetition').value,date:'10 de janeiro de 2027',cat,weapon,pos:'—',score,penalty,final:score-penalty,time});
+renderRanking();renderHistory();toast('Resultado lançado e aplicativo atualizado.');show('ranking');
 };
-async function copyClub(){try{await navigator.clipboard.writeText('https://'+clubLink());toast('Link de cadastro do clube copiado.')}catch{toast(clubLink())}}
-async function shareClub(){const data={title:'Cadastro de atleta — Clube de Tiro IAT',text:'Faça seu cadastro de atleta do Clube de Tiro IAT e acompanhe suas competições:',url:'https://'+clubLink()};if(navigator.share){try{await navigator.share(data)}catch{}}else copyClub()}
-async function copyLink(){try{await navigator.clipboard.writeText('https://'+currentLink());toast('Link de teste copiado.')}catch{toast(currentLink())}}
-async function shareLink(){const data={title:'Meu link no Clube de Tiro IAT',text:'Acompanhe minhas competições no Clube de Tiro IAT:',url:'https://'+currentLink()};if(navigator.share){try{await navigator.share(data)}catch{}}else copyLink()}
-$('#copyClub').onclick=copyClub;$('#shareClub').onclick=shareClub;
-$('#openApp').onclick=()=>{go('home');$('.phone').scrollIntoView({behavior:'smooth',block:'start'})};$('#copyLink').onclick=copyLink;$('#copyProfile').onclick=copyLink;$('#shareLink').onclick=shareLink;$('#shareProfile').onclick=shareLink;
-renderHistory();renderRanking();updateIdentity();
+$('#copyPersonal').onclick=async()=>{try{await navigator.clipboard.writeText('https://'+$('#personalLink').textContent);toast('Link pessoal copiado.')}catch(e){toast($('#personalLink').textContent)}};
+renderWeapons();renderRanking();renderHistory();updateAthlete();bindFileInputs();
 </script>
 </body>
 </html>
