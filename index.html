@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#07182d">
-<title>Clube IAT • Aplicativo do Atleta — TESTE</title>
+<title>Cadastro pelo participante • Clube IAT — TESTE</title>
+<meta name="description" content="Versão teste atualizada: o participante se cadastra pelo link do clube e recebe o aplicativo pessoal.">
 <style>
 :root{
   --navy:#07182d;--navy2:#0b2747;--navy3:#12365f;--gold:#d9a441;--gold2:#f2c96d;
@@ -48,26 +49,28 @@ input,select{width:100%;border:1.5px solid var(--line);background:#f8fafc;border
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:#111827;color:#fff;border-radius:999px;padding:13px 18px;font-weight:800;box-shadow:var(--shadow);opacity:0;transition:.25s;z-index:20;max-width:calc(100% - 32px);text-align:center}.toast.show{transform:translate(-50%,0);opacity:1}
 .step{display:flex;gap:13px;margin:0 0 18px}.stepnum{width:38px;height:38px;border-radius:13px;background:var(--navy);color:var(--gold2);display:grid;place-items:center;font-weight:950;flex:0 0 auto}.step h3{margin:2px 0 5px;font-size:20px;letter-spacing:-.025em}.step p{margin:0;color:var(--muted);line-height:1.5}.divider{height:1px;background:var(--line);margin:24px 0}.clubqr{width:118px;height:118px}.success{background:#eaf7f0;border:1px solid #a9d8bd;color:#0d5b36;border-radius:16px;padding:14px 16px;line-height:1.45;margin-top:18px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.formgrid .full{grid-column:1/-1}.orgdemo{margin-top:22px}.orgdemo .searchresult{background:#fff7df;border:1px solid #e8c877;border-radius:15px;padding:13px 15px;margin-top:12px;line-height:1.45}.orgdemo .searchresult strong{display:block}.flow{margin-top:22px}.flow ol{margin:0;padding-left:22px;color:#40536a;line-height:1.65}.flow li{margin:7px 0}
 @media(max-width:560px){.formgrid{grid-template-columns:1fr}.formgrid .full{grid-column:auto}.qrwrap{flex-direction:column}.qr{width:150px;height:150px}}
-@media(max-width:860px){body{background:linear-gradient(180deg,#07182d 0,#0b2747 330px,#eef2f6 331px)}.shell{padding:16px 12px 36px}.layout{grid-template-columns:1fr}.phone-wrap{position:static}.phone{border-width:6px;border-radius:34px;min-height:720px}.panel{padding:20px}.top{align-items:flex-start}.brand h1{font-size:25px}.test-badge{padding:8px 11px}.qrwrap{align-items:flex-start}.actions{grid-template-columns:1fr}.stats{gap:7px}.stat b{font-size:21px}}
+.new-flow{display:flex;align-items:center;gap:10px;background:#fff3cf;border:1px solid #e8c877;color:#5f4105;border-radius:16px;padding:12px 14px;margin-bottom:14px;font-weight:900;line-height:1.35}.new-flow span{background:var(--gold);border-radius:999px;padding:5px 9px;font-size:11px;letter-spacing:.1em;white-space:nowrap}
+@media(max-width:860px){body{background:linear-gradient(180deg,#07182d 0,#0b2747 330px,#eef2f6 331px)}.shell{padding:12px 12px 36px}.layout{grid-template-columns:1fr}.phone-wrap{position:static}.phone{border-width:6px;border-radius:34px;min-height:720px}.panel{padding:18px}.top{align-items:center;padding:2px 2px 12px}.brand{gap:10px}.mark{width:46px;height:46px;border-radius:14px;font-size:23px}.brand h1{font-size:20px;line-height:1.08}.brand p{font-size:11px}.test-badge{padding:7px 9px;font-size:10px}.notice{display:none}.new-flow{padding:9px 11px;margin-bottom:10px;font-size:14px}.step{gap:9px;margin-bottom:10px}.stepnum{width:32px;height:32px}.step h3{font-size:18px}.step p{font-size:14px}.linkbox{padding:10px 12px;font-size:14px}.qrwrap{flex-direction:row;align-items:center;gap:11px;margin-top:10px}.qr{width:76px;height:76px;padding:5px}.clubqr{width:76px;height:76px}.qrtext{font-size:12px;line-height:1.35}.actions{grid-template-columns:1fr 1fr;margin-top:10px}.secondary,.ghost{padding:11px 8px;font-size:14px}.divider{margin:14px 0}label{margin-top:11px}input,select{padding:12px 14px}.stats{gap:7px}.stat b{font-size:21px}}
 @media(min-width:861px){.phone{max-width:620px;margin-left:auto}}
 </style>
 </head>
 <body>
 <main class="shell">
   <header class="top">
-    <div class="brand"><div class="mark">🎯</div><div><h1>Clube de Tiro IAT</h1><p>Aplicativo do atleta • link pessoal</p></div></div>
-    <div class="test-badge">VERSÃO TESTE</div>
+    <div class="brand"><div class="mark">🎯</div><div><h1>Cadastro pelo participante</h1><p>Clube de Tiro IAT • aplicativo do atleta</p></div></div>
+    <div class="test-badge">NOVO TESTE</div>
   </header>
-  <div class="notice"><strong>Ambiente de demonstração:</strong> os nomes, resultados e o link abaixo são fictícios. Nada aqui altera a Secretaria nem os dados reais das competições.</div>
+  <div class="new-flow"><span>ATUALIZADO</span> O clube envia o link e cada participante faz o próprio cadastro.</div>
+  <div class="notice"><strong>Demonstração:</strong> dados fictícios, sem alterar a Secretaria real.</div>
 
   <div class="layout">
     <section>
       <div class="panel">
-        <div class="step"><div class="stepnum">1</div><div><h3>O clube envia um único link</h3><p>Você manda no grupo ou deixa o QR Code na recepção. O clube não precisa cadastrar participante por participante.</p></div></div>
+        <div class="step"><div class="stepnum">1</div><div><h3>O clube envia um único link</h3><p>Manda no grupo ou deixa o QR Code na recepção.</p></div></div>
         <div class="linkbox"><small>LINK DE CADASTRO DO CLUBE • EXEMPLO</small><span id="clubLink">secretaria.tirofacil.com.br/clube-iat/cadastro</span></div>
         <div class="qrwrap">
           <div class="qr clubqr" id="clubQr" aria-label="QR Code de exemplo do cadastro do clube"></div>
-          <div class="qrtext"><strong>QR Code da recepção</strong><br>O participante aponta a câmera do celular e cai direto na tela de cadastro dele.</div>
+          <div class="qrtext"><strong>QR Code da recepção</strong><br>Aponta a câmera e cai no cadastro.</div>
         </div>
         <div class="actions">
           <button class="secondary" id="copyClub">Copiar link do clube</button>
@@ -75,7 +78,7 @@ input,select{width:100%;border:1.5px solid var(--line);background:#f8fafc;border
         </div>
 
         <div class="divider"></div>
-        <div class="step"><div class="stepnum">2</div><div><h3>O participante se cadastra</h3><p>Ele preenche os dados dele uma única vez e cria o próprio acesso.</p></div></div>
+        <div class="step"><div class="stepnum">2</div><div><h3>Cadastro pelo participante</h3><p>Preenche uma única vez e cria o próprio acesso.</p></div></div>
         <div class="formgrid">
           <div class="full"><label for="name">Nome completo</label><input id="name" value="Carlos Exemplo" autocomplete="name"></div>
           <div><label for="whatsapp">WhatsApp</label><input id="whatsapp" value="(22) 99999-0000" inputmode="tel" autocomplete="tel"></div>
